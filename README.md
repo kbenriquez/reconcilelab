@@ -2,9 +2,9 @@
 
 **Understand your data. Find what does not match. Fix it with confidence.**
 
-ReconcileLab is a portfolio-grade data quality and reconciliation platform. It helps teams profile datasets, define validation rules, compare records across systems, investigate discrepancies, and communicate results.
+ReconcileLab is a data quality and reconciliation platform intended to help teams profile datasets, define validation rules, compare records across systems, investigate discrepancies, and communicate results.
 
-> Project status: foundation scaffold. Dataset ingestion, profiling, and reconciliation are planned features, not implemented capabilities yet.
+> **Current status (December 16, 2026):** planning/documentation stage. The default branch currently contains the README; application code, CI, dataset ingestion, profiling, and reconciliation have not yet been implemented. The stack and local commands described in future project documentation are targets, not currently runnable instructions.
 
 ## Product goals
 
@@ -14,54 +14,28 @@ ReconcileLab is a portfolio-grade data quality and reconciliation platform. It h
 - Keep analysis reproducible with saved projects and audit history.
 - Demonstrate sound full-stack engineering, testing, and delivery practices.
 
-## Technology
+## Planned technology
 
-| Area | Choice |
+| Area | Target |
 | --- | --- |
-| Web client | React 19 + TypeScript + Vite 8 |
-| API | ASP.NET Core on .NET 10 LTS |
-| Persistence | PostgreSQL (planned) |
-| Data access | Entity Framework Core (planned) |
-| Tests | xUnit, Vitest, and Playwright (introduced as features need them) |
-| Local infrastructure | Docker Compose (planned) |
+| Web client | React + TypeScript + Vite |
+| API | ASP.NET Core on .NET 10 |
+| Persistence | PostgreSQL + Entity Framework Core (when persistence is introduced) |
+| Tests | xUnit, Vitest, and focused end-to-end tests |
+| Local infrastructure | Docker Compose, if needed |
 | CI | GitHub Actions |
 
-## Repository layout
+## Repository layout (target)
 
 ```text
 .
-├── .github/workflows/       # Continuous integration
+├── .github/workflows/       # Planned continuous integration
 ├── docs/                    # Product, architecture, roadmap, decisions
-├── sample-data/             # Small, synthetic datasets for demos and tests
+├── sample-data/             # Planned synthetic datasets
 └── src/
-    ├── backend/             # ASP.NET Core API
-    └── frontend/            # React + TypeScript application
+    ├── backend/             # Planned ASP.NET Core API
+    └── frontend/            # Planned React + TypeScript application
 ```
-
-## Run locally
-
-Prerequisites: Node.js 22.12+ and the .NET 10 SDK.
-
-### 1. Start the API
-
-```bash
-cd src/backend/ReconcileLab.Api
-dotnet run --launch-profile http
-```
-
-The API listens at `http://localhost:5100`. Verify it at `http://localhost:5100/api/health`.
-
-### 2. Start the frontend
-
-In a second terminal:
-
-```bash
-cd src/frontend
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite. The Vite development server proxies `/api` requests to the API.
 
 ## Engineering standards
 
@@ -70,8 +44,11 @@ Open the local URL printed by Vite. The Vite development server proxies `/api` r
 - Every feature should include appropriate tests and documentation.
 - Do not commit secrets, real customer data, or personally identifiable information.
 - Keep sample datasets synthetic and small.
-- Update `docs/development-log.md` when a feature is completed.
+- Update [the development log](docs/development-log.md) when a feature is completed.
 
-## Roadmap
+## Roadmap and architecture
 
-See [docs/roadmap.md](docs/roadmap.md) for the staged product plan and [docs/architecture.md](docs/architecture.md) for the initial architecture.
+- [Product roadmap](docs/roadmap.md)
+- [Initial architecture](docs/architecture.md)
+
+The first implementation milestone is a runnable frontend/API foundation with automated CI. See the roadmap for its exit criteria.
