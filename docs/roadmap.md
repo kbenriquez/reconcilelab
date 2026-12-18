@@ -4,7 +4,7 @@ This roadmap is intentionally ordered as vertical slices: each milestone should 
 
 ## Current repository state
 
-The repository currently contains the project README only. No frontend, API, database, sample datasets, or CI workflow is present yet. The technology choices below are targets, not implemented components.
+The default branch contains the README and project documentation (including the roadmap, architecture notes, and development log), plus a lightweight documentation-link test. No frontend, API, database, sample datasets, or application CI workflow is present yet. The technology choices below are targets, not implemented components.
 
 ## Milestone 0 — Establish a runnable foundation
 
