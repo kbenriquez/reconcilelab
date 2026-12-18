@@ -1,14 +1,14 @@
 """Lightweight checks for repository documentation links.
 
 Run from the repository root with:
-    python -m unittest discover -s tests
+    python -m unittest discover -s tests -v
 """
 import re
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = [ROOT / "README.md", ROOT / "docs" / "roadmap.md", ROOT / "docs" / "architecture.md"]
+DOCS = sorted({ROOT / "README.md", *((ROOT / "docs").rglob("*.md"))})
 
 
 class DocumentationLinkTests(unittest.TestCase):
@@ -16,6 +16,9 @@ class DocumentationLinkTests(unittest.TestCase):
         pattern = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
         missing = []
         for document in DOCS:
+            if not document.exists():
+                missing.append(str(document.relative_to(ROOT)))
+                continue
             content = document.read_text(encoding="utf-8")
             for target in pattern.findall(content):
                 if target.startswith(("http://", "https://", "mailto:", "#")):
