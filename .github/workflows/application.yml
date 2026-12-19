@@ -1,0 +1,34 @@
+name: Application checks
+
+on:
+  pull_request:
+    paths:
+      - "src/backend/**"
+      - "tests/api-health-smoke.sh"
+      - ".github/workflows/application.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "src/backend/**"
+      - "tests/api-health-smoke.sh"
+      - ".github/workflows/application.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Build and smoke-test API
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Build API
+        run: dotnet build src/backend/ReconcileLab.Api/ReconcileLab.Api.csproj --configuration Release
+      - name: Verify health endpoint
+        run: bash tests/api-health-smoke.sh
