@@ -4,7 +4,7 @@
 
 ReconcileLab is a data quality and reconciliation platform intended to help teams profile datasets, define validation rules, compare records across systems, investigate discrepancies, and communicate results.
 
-> **Current status (December 19, 2026):** the repository contains an initial ASP.NET Core API with a health endpoint, product documentation, and documentation-link tests. The React frontend, CSV ingestion/profiling, reconciliation engine, and persistence are not implemented yet.
+> **Current status (December 20, 2026):** the repository contains an initial ASP.NET Core .NET 10 API with a health endpoint, a backend build/smoke-test workflow, a documentation-link workflow, and project documentation. The React frontend, CSV ingestion/profiling, reconciliation engine, and persistence are not implemented yet.
 
 ## Product goals
 
@@ -22,13 +22,13 @@ ReconcileLab is a data quality and reconciliation platform intended to help team
 | API | ASP.NET Core on .NET 10 (initial health endpoint implemented) |
 | Persistence | PostgreSQL + Entity Framework Core (planned for saved projects) |
 | Tests | Shell smoke test for API health; xUnit, Vitest, and focused end-to-end tests planned |
-| CI | GitHub Actions documentation checks; application checks being introduced |
+| CI | GitHub Actions documentation checks and backend build/smoke checks |
 
 ## Repository layout
 
 ```text
 .
-├── .github/workflows/       # Documentation and application CI
+├── .github/workflows/       # Documentation and backend application CI
 ├── docs/                    # Product, architecture, roadmap, decisions
 ├── src/backend/             # ASP.NET Core API
 ├── src/frontend/            # Planned React + TypeScript application
@@ -59,14 +59,14 @@ Run the documentation-link test from the repository root:
 python -m unittest discover -s tests -v
 ```
 
-Run the API health smoke test after building the API:
+Build the API in Release configuration before running its smoke test:
 
 ```bash
-dotnet build src/backend/ReconcileLab.Api/ReconcileLab.Api.csproj
+dotnet build src/backend/ReconcileLab.Api/ReconcileLab.Api.csproj --configuration Release
 bash tests/api-health-smoke.sh
 ```
 
-The smoke test starts the compiled API, requests `/health`, verifies the JSON response, and stops the server. GitHub Actions runs the build and smoke test for backend changes.
+The smoke test launches the compiled Release assembly, starts it on a loopback address, requests `/health`, verifies the JSON response, and stops the server. GitHub Actions runs the Release build and smoke test for backend changes.
 
 ## Engineering standards
 

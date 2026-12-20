@@ -4,17 +4,19 @@ This roadmap is intentionally ordered as vertical slices: each milestone should 
 
 ## Current repository state
 
-The default branch contains the README and project documentation (including the roadmap, architecture notes, and development log), plus a lightweight documentation-link test. No frontend, API, database, sample datasets, or application CI workflow is present yet. The technology choices below are targets, not implemented components.
+The default branch contains a minimal ASP.NET Core .NET 10 API with a `GET /health` endpoint, a shell smoke test for that endpoint, GitHub Actions workflows for backend build/smoke checks and documentation-link checks, and project documentation. The React frontend, CSV ingestion/profiling, reconciliation engine, and persistence are not implemented yet.
 
 ## Milestone 0 — Establish a runnable foundation
 
-**Priority: P0 · Exit criteria**
+**Priority: P0 · In progress**
 
 - [ ] Add a minimal React + TypeScript + Vite frontend that installs and builds.
-- [ ] Add a minimal ASP.NET Core API with a health endpoint.
+- [x] Add a minimal ASP.NET Core API with a health endpoint.
 - [ ] Add a documented local development workflow and environment-variable example without secrets.
-- [ ] Add CI that restores/builds/tests the backend and installs/builds/tests the frontend.
-- [ ] Add one automated test per application to prove the pipelines execute.
+- [ ] Add CI that restores/builds/tests the backend and installs/builds/tests the frontend. (Backend build and health smoke checks are implemented; frontend checks remain outstanding.)
+- [x] Add one automated test per application to prove the pipelines execute. (Backend health smoke test implemented; frontend test remains outstanding.)
+
+**Milestone 0 is not complete** until the frontend, local development documentation, and both application pipelines are implemented and verified.
 
 ## Milestone 1 — Dataset intake and profiling
 
