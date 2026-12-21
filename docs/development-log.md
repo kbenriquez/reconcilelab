@@ -12,8 +12,7 @@
 
 - Added a GitHub Actions workflow that runs the existing standard-library link test on relevant pull requests and pushes to `main`.
 - Expanded link-test discovery to include the README and every Markdown file under `docs/`, so new documentation is covered automatically.
-- Documented the local command and clarified that this is documentation CI only; frontend/backend build and test jobs remain part of Milestone 0.
-- The workflow has not yet run on GitHub; its first execution will occur after this pull request is opened or the relevant files are pushed to `main`.
+- Documented the local command and clarified that this is documentation CI only; frontend/backend build and test jobs remain part of the application milestone.
 
 ## 2026-12-19 — Add the first runnable API slice
 
@@ -22,3 +21,9 @@
 - Added an application workflow that builds the API and runs the smoke test on backend changes.
 - Updated the README and architecture notes with the implemented endpoint and local commands.
 - The frontend, CSV ingestion/profiling, persistence, and full application test coverage remain outstanding.
+
+## 2026-12-20 — Synchronize roadmap and local build instructions
+
+- Updated the roadmap to reflect the backend API, health smoke test, and existing CI workflows on `main`, while keeping unfinished frontend and full-stack exit criteria open.
+- Corrected the README build command to use Release configuration, matching the smoke test's compiled assembly path and the CI workflow.
+- No application behavior changed; the existing documentation-link test remains the appropriate automated check for this documentation-only update.
