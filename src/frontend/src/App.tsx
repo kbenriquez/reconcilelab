@@ -19,7 +19,7 @@ export default function App() {
         </a>
 
         <div className="sidebar-section-label">WORKSPACE</div>
-        <nav className="primary-nav" aria-label="Workspace navigation">
+        <nav className="primary-nav" role="tablist" aria-label="Workspace views">
           <button
             id="overview-tab"
             className={activeView === "overview" ? "nav-item is-active" : "nav-item"}
