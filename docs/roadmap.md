@@ -4,17 +4,17 @@ This roadmap is intentionally ordered as vertical slices: each milestone should 
 
 ## Current repository state
 
-The default branch contains a minimal ASP.NET Core .NET 10 API with a `GET /health` endpoint, a shell smoke test for that endpoint, GitHub Actions workflows for backend build/smoke checks and documentation-link checks, and project documentation. The React frontend, CSV ingestion/profiling, reconciliation engine, and persistence are not implemented yet.
+The repository contains a minimal ASP.NET Core .NET 10 API with a `GET /health` endpoint, a React + TypeScript workspace shell, a frontend unit-test/build workflow, a backend build/health smoke-test workflow, a documentation-link workflow, and project documentation. CSV ingestion/profiling, the reconciliation engine, and persistence are not implemented yet.
 
 ## Milestone 0 — Establish a runnable foundation
 
 **Priority: P0 · In progress**
 
-- [ ] Add a minimal React + TypeScript + Vite frontend that installs and builds.
+- [ ] Add a minimal React + TypeScript + Vite frontend that installs and builds. (Starter interface and CI workflow are included in the current feature branch; awaiting CI verification.)
 - [x] Add a minimal ASP.NET Core API with a health endpoint.
 - [ ] Add a documented local development workflow and environment-variable example without secrets.
-- [ ] Add CI that restores/builds/tests the backend and installs/builds/tests the frontend. (Backend build and health smoke checks are implemented; frontend checks remain outstanding.)
-- [x] Add one automated test per application to prove the pipelines execute. (Backend health smoke test implemented; frontend test remains outstanding.)
+- [ ] Add CI that restores/builds/tests the backend and installs/builds/tests the frontend. (Backend build and health smoke checks are implemented; frontend test/build workflow is included in the current feature branch.)
+- [ ] Add one automated test per application to prove the pipelines execute. (Backend health smoke test is implemented; frontend component tests are included in the current feature branch and await CI verification.)
 
 **Milestone 0 is not complete** until the frontend, local development documentation, and both application pipelines are implemented and verified.
 
