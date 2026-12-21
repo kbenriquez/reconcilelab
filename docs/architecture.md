@@ -2,18 +2,27 @@
 
 ## Current implementation
 
-ReconcileLab is a browser client backed by an ASP.NET Core REST API. The API project currently targets .NET 10 and exposes a minimal health endpoint:
+ReconcileLab has a React + TypeScript browser client and an ASP.NET Core REST API.
 
-- `GET /health` returns HTTP 200 with `{"status":"healthy"}`.
-- The endpoint is intentionally independent of a database because persistence is not part of the first vertical slice.
-- The application entry point is `src/backend/ReconcileLab.Api/Program.cs`.
+- **Frontend:** a Vite-powered React application lives in `src/frontend/`. Its first screen is a workspace shell with Overview and Activity views, accessible navigation, and empty states. It does not upload files or call the API yet.
+- **API:** the .NET 10 project lives in `src/backend/ReconcileLab.Api/` and currently exposes `GET /health`, which returns HTTP 200 with `{"status":"healthy"}`.
+- **Persistence:** no database is connected yet. The health endpoint is intentionally independent of a database.
 
 ## Target shape
 
 - **Frontend:** React + TypeScript + Vite.
 - **API:** ASP.NET Core on .NET 10.
 - **Persistence:** PostgreSQL and Entity Framework Core when saved projects are introduced.
-- **Quality:** focused backend/frontend tests, followed by end-to-end tests for critical workflows.
+- **Quality:** Vitest and React Testing Library for frontend behavior; focused .NET unit/integration tests and end-to-end tests for critical workflows.
+
+## Frontend organization
+
+- `src/main.tsx` mounts the React application and imports global styles.
+- `src/App.tsx` contains the workspace layout and its small navigation state.
+- `src/App.test.tsx` verifies the first-run screen and navigation behavior.
+- `vite.config.ts` configures Vite and Vitest, including the browser-like test environment.
+
+Keep future UI components focused. Move domain logic into separately testable modules rather than putting data reconciliation rules inside React components.
 
 ## First data-profiling vertical slice
 
@@ -34,6 +43,10 @@ Keep parsing/profiling independent of HTTP concerns so it can be tested with in-
 - Make type inference and null-token rules explicit in results.
 - Do not mutate the uploaded source data during profiling.
 
-## Health endpoint smoke test
+## Automated checks
 
-The application CI workflow builds the API and runs `tests/api-health-smoke.sh`. The script starts the compiled application on a loopback address, calls `/health`, verifies the exact JSON response, and shuts down the process. This verifies that the app can start and serve its basic HTTP contract; it does not yet test business logic or database connectivity.
+- The frontend workflow installs dependencies, runs Vitest/React Testing Library tests, and builds the production bundle.
+- The backend workflow builds the API and runs `tests/api-health-smoke.sh`.
+- The documentation workflow checks local Markdown links.
+
+The backend health smoke test verifies that the app can start and serve its basic HTTP contract; it does not yet test reconciliation business logic or database connectivity.

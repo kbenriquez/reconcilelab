@@ -4,7 +4,7 @@
 
 ReconcileLab is a data quality and reconciliation platform intended to help teams profile datasets, define validation rules, compare records across systems, investigate discrepancies, and communicate results.
 
-> **Current status (December 20, 2026):** the repository contains an initial ASP.NET Core .NET 10 API with a health endpoint, a backend build/smoke-test workflow, a documentation-link workflow, and project documentation. The React frontend, CSV ingestion/profiling, reconciliation engine, and persistence are not implemented yet.
+> **Current status (December 21, 2026):** the repository contains an initial ASP.NET Core .NET 10 API with a health endpoint and a starter React + TypeScript workspace interface. Backend build/health checks, frontend unit tests/build checks, and documentation-link checks are configured in GitHub Actions. CSV ingestion/profiling, the reconciliation engine, and persistence are not implemented yet.
 
 ## Product goals
 
@@ -18,21 +18,22 @@ ReconcileLab is a data quality and reconciliation platform intended to help team
 
 | Area | Current implementation / target |
 | --- | --- |
-| Web client | React + TypeScript + Vite (planned) |
+| Web client | React + TypeScript + Vite (starter workspace interface implemented) |
 | API | ASP.NET Core on .NET 10 (initial health endpoint implemented) |
 | Persistence | PostgreSQL + Entity Framework Core (planned for saved projects) |
-| Tests | Shell smoke test for API health; xUnit, Vitest, and focused end-to-end tests planned |
-| CI | GitHub Actions documentation checks and backend build/smoke checks |
+| Tests | Vitest + React Testing Library for the frontend; API health smoke test; xUnit planned |
+| CI | GitHub Actions frontend test/build, backend build/smoke, and documentation checks |
 
 ## Repository layout
 
 ```text
 .
-├── .github/workflows/       # Documentation and backend application CI
+├── .github/workflows/       # Documentation, backend, and frontend CI
 ├── docs/                    # Product, architecture, roadmap, decisions
-├── src/backend/             # ASP.NET Core API
-├── src/frontend/            # Planned React + TypeScript application
-└── tests/                   # Repository-level smoke and documentation tests
+├── src/
+│   ├── backend/             # ASP.NET Core API
+│   └── frontend/            # React + TypeScript browser app
+└── tests/                   # API smoke and documentation tests
 ```
 
 ## Run the API locally
@@ -51,6 +52,18 @@ The API exposes `GET /health`. When running locally, open `http://localhost:5000
 
 The port may differ when the launch profile or environment configures another URL.
 
+## Run the frontend locally
+
+Install Node.js 22 or later and npm, then run:
+
+```bash
+cd src/frontend
+npm install
+npm run dev
+```
+
+Vite prints the local development URL. The current interface is a frontend foundation: its Overview and Activity navigation works, but dataset upload, API integration, and saved comparisons are future milestones.
+
 ## Automated checks
 
 Run the documentation-link test from the repository root:
@@ -66,7 +79,16 @@ dotnet build src/backend/ReconcileLab.Api/ReconcileLab.Api.csproj --configuratio
 bash tests/api-health-smoke.sh
 ```
 
-The smoke test launches the compiled Release assembly, starts it on a loopback address, requests `/health`, verifies the JSON response, and stops the server. GitHub Actions runs the Release build and smoke test for backend changes.
+Run frontend tests and build the production bundle:
+
+```bash
+cd src/frontend
+npm install
+npm test
+npm run build
+```
+
+GitHub Actions runs the relevant checks when matching files change in a pull request or when changes reach `main`.
 
 ## Engineering standards
 
@@ -82,4 +104,4 @@ The smoke test launches the compiled Release assembly, starts it on a loopback a
 - [Product roadmap](docs/roadmap.md)
 - [Initial architecture](docs/architecture.md)
 
-The next priority is a minimal React frontend and a fuller application CI pipeline, followed by CSV intake and profiling.
+The next product milestone is safe CSV ingestion and dataset profiling, followed by record matching and discrepancy reporting.
