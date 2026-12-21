@@ -34,4 +34,5 @@
 - Added an Overview screen and a working Activity navigation view. Empty states clearly communicate that uploads, comparisons, and activity history are not implemented yet; no placeholder metrics are presented as real data.
 - Added Vitest and React Testing Library tests for the initial screen and navigation behavior.
 - Added a GitHub Actions workflow to install frontend dependencies, run the component tests, and build the production bundle for relevant pull requests and pushes to `main`.
-- Updated setup instructions, architecture notes, and the roadmap. Frontend CI validation is pending on the feature pull request.
+- Updated setup instructions, architecture notes, and the roadmap.
+- Verified PR #6 in GitHub Actions: dependency installation succeeded, all three frontend component tests passed, the production bundle built successfully, and documentation-link checks passed.

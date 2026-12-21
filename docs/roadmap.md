@@ -10,11 +10,11 @@ The repository contains a minimal ASP.NET Core .NET 10 API with a `GET /health` 
 
 **Priority: P0 · In progress**
 
-- [ ] Add a minimal React + TypeScript + Vite frontend that installs and builds. (Starter interface and CI workflow are included in the current feature branch; awaiting CI verification.)
+- [x] Add a minimal React + TypeScript + Vite frontend that installs and builds. (Verified in PR #6 CI.)
 - [x] Add a minimal ASP.NET Core API with a health endpoint.
 - [ ] Add a documented local development workflow and environment-variable example without secrets.
-- [ ] Add CI that restores/builds/tests the backend and installs/builds/tests the frontend. (Backend build and health smoke checks are implemented; frontend test/build workflow is included in the current feature branch.)
-- [ ] Add one automated test per application to prove the pipelines execute. (Backend health smoke test is implemented; frontend component tests are included in the current feature branch and await CI verification.)
+- [x] Add CI that restores/builds/tests the backend and installs/builds/tests the frontend. (Backend build/health smoke checks and frontend install/test/build workflows are verified.)
+- [x] Add one automated test per application to prove the pipelines execute. (Backend health smoke test and frontend component tests pass in CI.)
 
 **Milestone 0 is not complete** until the frontend, local development documentation, and both application pipelines are implemented and verified.
 
