@@ -12,7 +12,7 @@ public sealed class CsvProfiler
 
     public async Task<CsvDatasetProfile> ProfileAsync(Stream stream, CancellationToken cancellationToken = default)
     {
-        using var reader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true, leaveOpen: true);
+        using var reader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true, bufferSize: 1024, leaveOpen: true);
         using var parser = new TextFieldParser(reader)
         {
             TextFieldType = FieldType.Delimited,
