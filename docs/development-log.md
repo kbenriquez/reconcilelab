@@ -36,3 +36,12 @@
 - Added a GitHub Actions workflow to install frontend dependencies, run the component tests, and build the production bundle for relevant pull requests and pushes to `main`.
 - Updated setup instructions, architecture notes, and the roadmap.
 - Verified PR #6 in GitHub Actions: dependency installation succeeded, all three frontend component tests passed, the production bundle built successfully, and documentation-link checks passed.
+
+## 2026-12-22 — Add the first CSV profiling API slice
+
+- Added `POST /api/datasets/profile`, accepting multipart CSV uploads with 5 MiB and 10,000-row limits.
+- Added a focused profiling service using the .NET runtime CSV parser to handle quoted delimiters and embedded newlines; it reports row count, duplicate rows, inferred column types, nulls, and distinct values.
+- Rejects malformed quoting, inconsistent row widths, blank headers, and duplicate headers rather than silently dropping or reshaping data.
+- Extended the API smoke test to exercise a quoted comma, embedded newline, null values, duplicate rows, type inference, and duplicate-header rejection.
+- Added API usage and data-handling notes. The UI integration, richer parse diagnostics, and automated edge-case coverage remain future work.
+- CI has not yet run for this branch; the pull request checks must verify the implementation before merge.
