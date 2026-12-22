@@ -4,7 +4,7 @@ This roadmap is intentionally ordered as vertical slices: each milestone should 
 
 ## Current repository state
 
-The repository contains a minimal ASP.NET Core .NET 10 API with a `GET /health` endpoint, a React + TypeScript workspace shell, a frontend unit-test/build workflow, a backend build/health smoke-test workflow, a documentation-link workflow, and project documentation. CSV ingestion/profiling, the reconciliation engine, and persistence are not implemented yet.
+The repository contains a minimal ASP.NET Core .NET 10 API with a health endpoint and an initial CSV profiling endpoint, a React + TypeScript workspace shell, and GitHub Actions checks for backend, frontend, and documentation. The browser UI does not yet upload files or display profiles, and the reconciliation engine and persistence are not implemented.
 
 ## Milestone 0 — Establish a runnable foundation
 
@@ -20,11 +20,11 @@ The repository contains a minimal ASP.NET Core .NET 10 API with a `GET /health` 
 
 ## Milestone 1 — Dataset intake and profiling
 
-**Priority: P0 · Exit criteria**
+**Priority: P0 · In progress**
 
-- [ ] Accept CSV uploads with explicit file-size and row-count limits.
-- [ ] Parse headers and rows safely; report malformed rows with row numbers.
-- [ ] Profile row count, column types, nulls, distinct values, duplicate rows, and parse failures.
+- [x] Accept CSV uploads with explicit file-size and row-count limits. (API endpoint; browser upload remains outstanding.)
+- [x] Parse headers and rows safely; report malformed rows with row numbers.
+- [x] Profile row count, column types, nulls, distinct values, and duplicate rows.
 - [ ] Show a profile summary and column-level details in the UI.
 - [ ] Cover empty files, header-only files, quoted delimiters, embedded newlines, duplicate headers, and malformed records with tests.
 
