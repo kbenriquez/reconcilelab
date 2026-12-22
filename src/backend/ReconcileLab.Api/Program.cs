@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using ReconcileLab.Api;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSingleton<CsvProfiler>();
 
 var app = builder.Build();
 
@@ -32,7 +33,7 @@ app.MapPost("/api/datasets/profile", async (IFormFile? file, CsvProfiler profile
     }
 })
 .DisableAntiforgery()
-.WithMetadata(new RequestSizeLimitAttribute(CsvProfiler.MaxFileBytes))
+.WithMetadata(new RequestSizeLimitAttribute(CsvProfiler.MaxFileBytes + 64 * 1024))
 .WithName("ProfileCsvDataset");
 
 app.Run();
