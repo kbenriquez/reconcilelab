@@ -6,6 +6,7 @@ on:
       - "src/backend/**"
       - "src/frontend/**"
       - "compose.yaml"
+      - "deploy/kubernetes/**"
       - ".dockerignore"
       - ".github/workflows/container-build.yml"
   push:
