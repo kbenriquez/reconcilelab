@@ -4,7 +4,7 @@
 
 ReconcileLab is a data quality and reconciliation platform intended to help teams profile datasets, define validation rules, compare records across systems, investigate discrepancies, and communicate results.
 
-> **Current status (December 21, 2026):** the repository contains an initial ASP.NET Core .NET 10 API with a health endpoint and a starter React + TypeScript workspace interface. Backend build/health checks, frontend unit tests/build checks, and documentation-link checks are configured in GitHub Actions. CSV ingestion/profiling, the reconciliation engine, and persistence are not implemented yet.
+> **Current status (December 23, 2026):** the repository contains a React + TypeScript workspace, an ASP.NET Core .NET 10 API with health and CSV profiling endpoints, and GitHub Actions checks for backend, frontend, documentation, and container builds. Dockerfiles, a Compose stack, and local Kubernetes manifests are now included in a pull request; they are not merged or verified yet. The browser UI does not yet upload files or display profiles. The reconciliation engine and persistence are not implemented.
 
 ## Product goals
 
@@ -12,96 +12,85 @@ ReconcileLab is a data quality and reconciliation platform intended to help team
 - Help users compare two datasets without writing SQL.
 - Show exactly which records and fields differ.
 - Keep analysis reproducible with saved projects and audit history.
-- Demonstrate sound full-stack engineering, testing, and delivery practices.
+- Demonstrate sound full-stack engineering, testing, cloud, and delivery practices.
 
 ## Technology
 
 | Area | Current implementation / target |
 | --- | --- |
-| Web client | React + TypeScript + Vite (starter workspace interface implemented) |
-| API | ASP.NET Core on .NET 10 (initial health endpoint implemented) |
-| Persistence | PostgreSQL + Entity Framework Core (planned for saved projects) |
-| Tests | Vitest + React Testing Library for the frontend; API health smoke test; xUnit planned |
-| CI | GitHub Actions frontend test/build, backend build/smoke, and documentation checks |
+| Web client | React + TypeScript + Vite |
+| API | ASP.NET Core on .NET 10 |
+| Data profiling | Bounded CSV upload and profile API |
+| Containers | Docker images and Compose stack proposed in PR #8 |
+| Orchestration | Local Kubernetes manifests using Kustomize proposed in PR #8 |
+| Cloud | AWS ECR and EKS planned; no cloud resources provisioned |
+| Persistence | PostgreSQL + Entity Framework Core planned |
+| Tests | Vitest + React Testing Library; API smoke test; container image build workflow proposed |
 
 ## Repository layout
 
-```text
-.
-├── .github/workflows/       # Documentation, backend, and frontend CI
-├── docs/                    # Product, architecture, roadmap, decisions
-├── src/
-│   ├── backend/             # ASP.NET Core API
-│   └── frontend/            # React + TypeScript browser app
-└── tests/                   # API smoke and documentation tests
-```
+    .
+    ├── .github/workflows/       # Backend, frontend, docs, and container CI
+    ├── deploy/kubernetes/       # Kubernetes manifests (PR #8)
+    ├── docs/                    # Product, architecture, roadmap, decisions
+    ├── src/
+    │   ├── backend/             # ASP.NET Core API
+    │   └── frontend/            # React + TypeScript browser app
+    └── tests/                   # API smoke and documentation tests
 
 ## Run the API locally
 
 Install the .NET 10 SDK, then run:
 
-```bash
-dotnet run --project src/backend/ReconcileLab.Api/ReconcileLab.Api.csproj
-```
+    dotnet run --project src/backend/ReconcileLab.Api/ReconcileLab.Api.csproj
 
-The API exposes `GET /health`. When running locally, open `http://localhost:5000/health` or use the URL printed by ASP.NET Core. The endpoint returns:
-
-```json
-{"status":"healthy"}
-```
-
-The port may differ when the launch profile or environment configures another URL.
+The API exposes GET /health and POST /api/datasets/profile. The latter accepts a bounded multipart CSV upload and returns dataset and column statistics.
 
 ## Run the frontend locally
 
 Install Node.js 22 or later and npm, then run:
 
-```bash
-cd src/frontend
-npm install
-npm run dev
-```
+    cd src/frontend
+    npm install
+    npm run dev
 
-Vite prints the local development URL. The current interface is a frontend foundation: its Overview and Activity navigation works, but dataset upload, API integration, and saved comparisons are future milestones.
+Vite prints the local development URL. The current interface is a workspace foundation; browser upload and profile visualization remain outstanding.
+
+## Run with containers and local Kubernetes
+
+See [Local containers and Kubernetes](docs/local-containers-and-kubernetes.md) for the proposed Docker Compose and kind workflow. These instructions do not provision AWS resources.
 
 ## Automated checks
 
-Run the documentation-link test from the repository root:
+Run documentation-link tests:
 
-```bash
-python -m unittest discover -s tests -v
-```
+    python -m unittest discover -s tests -v
 
-Build the API in Release configuration before running its smoke test:
+Build and smoke-test the API:
 
-```bash
-dotnet build src/backend/ReconcileLab.Api/ReconcileLab.Api.csproj --configuration Release
-bash tests/api-health-smoke.sh
-```
+    dotnet build src/backend/ReconcileLab.Api/ReconcileLab.Api.csproj --configuration Release
+    bash tests/api-health-smoke.sh
 
-Run frontend tests and build the production bundle:
+Run frontend tests and build:
 
-```bash
-cd src/frontend
-npm install
-npm test
-npm run build
-```
-
-GitHub Actions runs the relevant checks when matching files change in a pull request or when changes reach `main`.
+    cd src/frontend
+    npm install
+    npm test
+    npm run build
 
 ## Engineering standards
 
-- Work in focused feature branches and open pull requests into `main`.
+- Work in focused feature branches and open pull requests into main.
 - Never merge unreviewed AI-generated changes automatically.
 - Every feature should include appropriate tests and documentation.
 - Do not commit secrets, real customer data, or personally identifiable information.
 - Keep sample datasets synthetic and small.
-- Update [the development log](docs/development-log.md) when a feature is completed.
+- Update the development log when a feature is completed.
 
 ## Roadmap and architecture
 
 - [Product roadmap](docs/roadmap.md)
-- [Initial architecture](docs/architecture.md)
+- [Architecture](docs/architecture.md)
+- [Development log](docs/development-log.md)
 
-The next product milestone is safe CSV ingestion and dataset profiling, followed by record matching and discrepancy reporting.
+The next product milestone is connecting the browser UI to the CSV profiling API. The infrastructure track is establishing a reproducible local container and Kubernetes workflow before any AWS deployment.
