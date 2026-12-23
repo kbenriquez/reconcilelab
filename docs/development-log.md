@@ -10,38 +10,41 @@
 
 ## 2026-12-17 — Add an initial documentation CI guardrail
 
-- Added a GitHub Actions workflow that runs the existing standard-library link test on relevant pull requests and pushes to `main`.
-- Expanded link-test discovery to include the README and every Markdown file under `docs/`, so new documentation is covered automatically.
-- Documented the local command and clarified that this is documentation CI only; frontend/backend build and test jobs remain part of the application milestone.
+- Added a GitHub Actions workflow that runs the existing standard-library link test on relevant pull requests and pushes to main.
+- Expanded link-test discovery to include the README and every Markdown file under docs/.
+- Documented the local command and clarified that this is documentation CI only.
 
 ## 2026-12-19 — Add an initial runnable API slice
 
-- Added a minimal .NET 10 ASP.NET Core project and a `GET /health` endpoint that returns a stable JSON health response.
+- Added a minimal .NET 10 ASP.NET Core project and a GET /health endpoint.
 - Added a shell smoke test that starts the compiled API, checks the response, and reliably stops the server.
 - Added an application workflow that builds the API and runs the smoke test on backend changes.
-- Updated the README and architecture notes with the implemented endpoint and local commands.
-- The frontend, CSV ingestion/profiling, persistence, and full application test coverage remain outstanding.
 
 ## 2026-12-20 — Synchronize roadmap and local build instructions
 
-- Updated the roadmap to reflect the backend API, health smoke test, and existing CI workflows on `main`, while keeping unfinished frontend and full-stack exit criteria open.
-- Corrected the README build command to use Release configuration, matching the smoke test's compiled assembly path and the CI workflow.
-- No application behavior changed; the existing documentation-link test remains the appropriate automated check for this documentation-only update.
+- Updated the roadmap to reflect the backend API, health smoke test, and existing CI workflows.
+- Corrected the README build command to use Release configuration.
 
 ## 2026-12-21 — Add the first React workspace interface
 
-- Added a Vite + React + TypeScript frontend under `src/frontend/`.
-- Added an Overview screen and a working Activity navigation view. Empty states clearly communicate that uploads, comparisons, and activity history are not implemented yet; no placeholder metrics are presented as real data.
-- Added Vitest and React Testing Library tests for the initial screen and navigation behavior.
-- Added a GitHub Actions workflow to install frontend dependencies, run the component tests, and build the production bundle for relevant pull requests and pushes to `main`.
-- Updated setup instructions, architecture notes, and the roadmap.
-- Verified PR #6 in GitHub Actions: dependency installation succeeded, all three frontend component tests passed, the production bundle built successfully, and documentation-link checks passed.
+- Added a Vite + React + TypeScript frontend under src/frontend/.
+- Added an Overview screen and a working Activity navigation view with honest empty states.
+- Added Vitest and React Testing Library tests and a GitHub Actions frontend workflow.
+- Verified PR #6 in GitHub Actions: all three frontend component tests passed, the production bundle built successfully, and documentation-link checks passed.
 
 ## 2026-12-22 — Add the first CSV profiling API slice
 
-- Added `POST /api/datasets/profile`, accepting multipart CSV uploads with 5 MiB and 10,000-row limits.
-- Added a focused profiling service using the .NET runtime CSV parser to handle quoted delimiters and embedded newlines; it reports row count, duplicate rows, inferred column types, nulls, and distinct values.
-- Rejects malformed quoting, inconsistent row widths, blank headers, and duplicate headers rather than silently dropping or reshaping data.
-- Extended the API smoke test to exercise a quoted comma, embedded newline, null values, duplicate rows, type inference, and duplicate-header rejection.
-- Added API usage and data-handling notes. The UI integration, richer parse diagnostics, and automated edge-case coverage remain future work.
-- CI has not yet run for this branch; the pull request checks must verify the implementation before merge.
+- Added POST /api/datasets/profile, accepting multipart CSV uploads with 5 MiB and 10,000-row limits.
+- Added a profiling service reporting row count, duplicate rows, inferred column types, nulls, and distinct values.
+- Rejects malformed quoting, inconsistent row widths, blank headers, and duplicate headers.
+- Extended the API smoke test to exercise quoted commas, embedded newlines, nulls, duplicate rows, type inference, and duplicate-header rejection.
+- PR #7 was merged. Backend build/smoke and documentation checks passed on the main push.
+
+## 2026-12-23 — Propose local Docker and Kubernetes development
+
+- Added multi-stage Dockerfiles for the .NET API and React frontend, with Nginx serving the frontend and proxying API requests.
+- Added a Docker Compose stack exposing the frontend at localhost:5173 and API health at localhost:5080.
+- Added local Kubernetes Deployments and ClusterIP Services for both components, with health probes and resource requests/limits.
+- Added a Kustomize base and a guide for building images, loading them into kind, applying manifests, checking rollouts, and cleaning up the local cluster.
+- Added a GitHub Actions workflow to validate Compose configuration and build both images; it does not push images or provision cloud resources.
+- This work is proposed in PR #8. Container builds and manifest application have not been locally executed in this session; GitHub Actions must verify the image builds before merge.
