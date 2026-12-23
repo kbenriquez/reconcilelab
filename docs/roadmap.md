@@ -1,38 +1,39 @@
-# Product roadmap
+# Product and engineering roadmap
 
-This roadmap is intentionally ordered as vertical slices: each milestone should leave the repository in a runnable, demonstrable state.
+This roadmap is intentionally ordered as vertical slices: each milestone should leave the repository in a runnable, demonstrable state. Product functionality remains the primary priority; infrastructure work supports repeatable delivery and interview-ready cloud skills.
 
 ## Current repository state
 
-The repository contains a minimal ASP.NET Core .NET 10 API with a health endpoint and an initial CSV profiling endpoint, a React + TypeScript workspace shell, and GitHub Actions checks for backend, frontend, and documentation. The browser UI does not yet upload files or display profiles, and the reconciliation engine and persistence are not implemented.
+The default branch contains a React + TypeScript workspace, a .NET 10 API with health and CSV profiling endpoints, and backend, frontend, and documentation GitHub Actions workflows. The browser UI does not yet upload files or display profiles. The reconciliation engine and persistence are not implemented. Docker and local Kubernetes support are proposed in PR #8 and are not yet merged.
 
 ## Milestone 0 — Establish a runnable foundation
 
 **Priority: P0 · In progress**
 
-- [x] Add a minimal React + TypeScript + Vite frontend that installs and builds. (Verified in PR #6 CI.)
-- [x] Add a minimal ASP.NET Core API with a health endpoint.
+- [x] Add a minimal React + TypeScript + Vite frontend that installs and builds.
+- [x] Add a minimal ASP.NET Core API and health endpoint.
 - [ ] Add a documented local development workflow and environment-variable example without secrets.
-- [x] Add CI that restores/builds/tests the backend and installs/builds/tests the frontend. (Backend build/health smoke checks and frontend install/test/build workflows are verified.)
-- [x] Add one automated test per application to prove the pipelines execute. (Backend health smoke test and frontend component tests pass in CI.)
+- [x] Add CI that builds and tests the backend and frontend.
+- [x] Add automated tests proving the application pipelines execute.
 
-**Milestone 0 is not complete** until the frontend, local development documentation, and both application pipelines are implemented and verified.
+**Not complete** until local development documentation and both application pipelines are fully verified.
 
 ## Milestone 1 — Dataset intake and profiling
 
 **Priority: P0 · In progress**
 
-- [x] Accept CSV uploads with explicit file-size and row-count limits. (API endpoint; browser upload remains outstanding.)
-- [x] Parse headers and rows safely; report malformed rows with row numbers.
-- [x] Profile row count, column types, nulls, distinct values, and duplicate rows.
+- [x] Accept CSV uploads with explicit file-size and row-count limits in the API.
+- [x] Parse headers and rows safely and reject malformed input.
+- [x] Profile row count, inferred column types, nulls, distinct values, and duplicate rows.
+- [ ] Connect browser file upload to the API.
 - [ ] Show a profile summary and column-level details in the UI.
-- [ ] Cover empty files, header-only files, quoted delimiters, embedded newlines, duplicate headers, and malformed records with tests.
+- [ ] Expand tests for empty files, header-only files, quoted delimiters, embedded newlines, duplicate headers, malformed records, and limits.
 
 ## Milestone 2 — Two-dataset reconciliation
 
-**Priority: P1 · Exit criteria**
+**Priority: P1 · Not started**
 
-- [ ] Upload a source and target dataset.
+- [ ] Upload source and target datasets.
 - [ ] Let users select a key column and map comparable fields.
 - [ ] Classify records as matched, source-only, target-only, or mismatched.
 - [ ] Show field-level differences with original values.
@@ -40,7 +41,7 @@ The repository contains a minimal ASP.NET Core .NET 10 API with a health endpoin
 
 ## Milestone 3 — Rules and explainability
 
-**Priority: P1 · Exit criteria**
+**Priority: P1 · Not started**
 
 - [ ] Support reusable required, uniqueness, format, and allowed-value rules.
 - [ ] Explain each failed rule with a record/column reference.
@@ -49,17 +50,33 @@ The repository contains a minimal ASP.NET Core .NET 10 API with a health endpoin
 
 ## Milestone 4 — Saved work and reporting
 
-**Priority: P2 · Exit criteria**
+**Priority: P2 · Not started**
 
 - [ ] Persist projects, dataset metadata, mappings, rules, and run summaries.
 - [ ] Preserve run history and timestamps.
 - [ ] Export discrepancy and profiling results to CSV.
 - [ ] Document retention, privacy, and deletion behavior.
 
+## Infrastructure track — Containers, Kubernetes, and AWS
+
+**Priority: P1 · Local foundation proposed in PR #8**
+
+- [ ] Build separate multi-stage Docker images for the API and frontend.
+- [ ] Run both applications together with Docker Compose.
+- [ ] Deploy both components to a local kind cluster using Kubernetes Deployments, Services, probes, and resource requests/limits.
+- [ ] Validate container builds and Compose configuration in GitHub Actions.
+- [ ] Add versioned image publishing to Amazon ECR only after an explicit AWS cost and IAM review.
+- [ ] Deploy to Amazon EKS only after local Kubernetes behavior is understood and a cost estimate is approved.
+- [ ] Add GitHub Actions OIDC federation, least-privilege IAM, rollout verification, and a documented teardown procedure.
+- [ ] Add observability and production hardening appropriate to the actual deployment.
+
+No cloud resources, secrets, or paid services are created by the local infrastructure milestone.
+
 ## Delivery rules
 
 - Ship one small, reviewable vertical slice per pull request.
 - Keep uploaded data out of logs and never commit customer datasets.
 - Prefer deterministic behavior and explicit limits over silent data coercion.
-- Every feature pull request includes tests, user-facing documentation, and a development-log entry.
-- Do not mark a milestone complete until its exit criteria are verified in CI.
+- Every feature pull request includes appropriate tests and documentation.
+- Do not mark a milestone complete until its exit criteria are verified.
+- Never deploy billable AWS resources without a cost review and explicit approval.
