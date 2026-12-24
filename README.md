@@ -4,7 +4,7 @@
 
 ReconcileLab is a data quality and reconciliation platform intended to help teams profile datasets, define validation rules, compare records across systems, investigate discrepancies, and communicate results.
 
-> **Current status (December 24, 2026):** the repository contains a React + TypeScript workspace, an ASP.NET Core .NET 10 API with health and CSV profiling endpoints, Docker Compose, local Kubernetes manifests, and GitHub Actions checks for backend, frontend, documentation, and container builds. Browser CSV upload and profile display are proposed in an open pull request. The reconciliation engine and persistence are not implemented.
+> **Current status (December 24, 2026):** the default branch contains a React + TypeScript workspace with browser-based CSV upload and profile display, an ASP.NET Core .NET 10 API with health and CSV profiling endpoints, Docker Compose, local Kubernetes manifests, and GitHub Actions checks for backend, frontend, documentation, and container builds. A local-only Terraform configuration for Docker infrastructure is proposed in the current branch. The reconciliation engine and persistence are not implemented.
 
 ## Product goals
 
@@ -12,7 +12,7 @@ ReconcileLab is a data quality and reconciliation platform intended to help team
 - Help users compare two datasets without writing SQL.
 - Show exactly which records and fields differ.
 - Keep analysis reproducible with saved projects and audit history.
-- Demonstrate sound full-stack engineering, testing, cloud, and delivery practices.
+- Demonstrate sound full-stack engineering, testing, infrastructure as code, and delivery practices.
 
 ## Technology
 
@@ -20,21 +20,23 @@ ReconcileLab is a data quality and reconciliation platform intended to help team
 | --- | --- |
 | Web client | React + TypeScript + Vite |
 | API | ASP.NET Core on .NET 10 |
-| Data profiling | Bounded CSV upload and profile API |
-| Containers | Docker images and Compose stack implemented |
-| Orchestration | Local Kubernetes manifests using Kustomize implemented |
-| Cloud | No cloud deployment; Docker Compose and kind run locally |
+| Data profiling | Bounded CSV upload and browser profile view |
+| Containers | Docker images and Compose stack |
+| Orchestration | Local Kubernetes manifests using Kustomize |
+| Infrastructure as Code | Terraform with the local Docker provider (proposed in this branch) |
+| Cloud | No cloud deployment; AWS/OCI resources are not provisioned |
 | Persistence | PostgreSQL + Entity Framework Core planned |
-| Tests | Vitest + React Testing Library; API smoke test; container image build workflow proposed |
+| Tests | Vitest + React Testing Library; API smoke test; container and Terraform validation workflows |
 
 ## Repository layout
 
     .
-    ├── .github/workflows/       # Backend, frontend, docs, and container CI
-    ├── deploy/kubernetes/       # Kubernetes manifests (PR #8)
-    ├── docs/                    # Product, architecture, roadmap, decisions
+    ├── .github/workflows/       # Backend, frontend, docs, container, Terraform CI
+    ├── deploy/kubernetes/       # Local Kubernetes manifests
+    ├── docs/                    # Product, architecture, roadmap, operations guides
+    ├── infra/terraform/         # Local Docker Infrastructure as Code
     ├── src/
-    │   ├── backend/             # ASP.NET Core API
+    │   ├── backend/             # ASP.NET Core API and CSV profiling
     │   └── frontend/            # React + TypeScript browser app
     └── tests/                   # API smoke and documentation tests
 
@@ -44,7 +46,7 @@ Install the .NET 10 SDK, then run:
 
     dotnet run --project src/backend/ReconcileLab.Api/ReconcileLab.Api.csproj
 
-The API exposes GET /health and POST /api/datasets/profile. The latter accepts a bounded multipart CSV upload and returns dataset and column statistics.
+The API exposes `GET /health` and `POST /api/datasets/profile`. The latter accepts a bounded multipart CSV upload and returns dataset and column statistics.
 
 ## Run the frontend locally
 
@@ -54,11 +56,15 @@ Install Node.js 22 or later and npm, then run:
     npm install
     npm run dev
 
-Vite prints the local development URL. The current interface includes CSV upload and profile visualization in the current feature branch, pending merge.
+The Vite development server prints its local URL. The Overview screen includes CSV upload and renders the profile returned by the API when the frontend is run through the container Nginx proxy.
 
 ## Run with containers and local Kubernetes
 
-See [Local containers and Kubernetes](docs/local-containers-and-kubernetes.md) for the Docker Compose and kind workflow. These instructions do not provision AWS resources.
+See [Local containers and Kubernetes](docs/local-containers-and-kubernetes.md) for the Docker Compose and kind workflow. These instructions do not provision AWS or Oracle Cloud resources.
+
+## Run the optional Terraform-managed local stack
+
+See [Infrastructure as Code without cloud charges](docs/infrastructure-as-code.md). Terraform uses the local Docker Engine to build the existing API/frontend images and manage a local network and containers. It does not create cloud resources. Do not run the Terraform stack and Docker Compose stack simultaneously because they publish the same default host ports.
 
 ## Automated checks
 
@@ -78,6 +84,13 @@ Run frontend tests and build:
     npm test
     npm run build
 
+Validate the Terraform configuration:
+
+    terraform fmt -check -recursive infra/terraform
+    cd infra/terraform/local-docker
+    terraform init -backend=false
+    terraform validate
+
 ## Engineering standards
 
 - Work in focused feature branches and open pull requests into main.
@@ -86,11 +99,14 @@ Run frontend tests and build:
 - Do not commit secrets, real customer data, or personally identifiable information.
 - Keep sample datasets synthetic and small.
 - Update the development log when a feature is completed.
+- Do not run cloud provisioning commands or add cloud credentials without explicit approval.
 
 ## Roadmap and architecture
 
 - [Product roadmap](docs/roadmap.md)
 - [Architecture](docs/architecture.md)
 - [Development log](docs/development-log.md)
+- [Local container and Kubernetes guide](docs/local-containers-and-kubernetes.md)
+- [Infrastructure as Code guide](docs/infrastructure-as-code.md)
 
-The next product milestone is connecting the browser UI to the CSV profiling API. The infrastructure track is establishing a reproducible local container and Kubernetes workflow before any AWS deployment.
+The next product milestone is two-dataset reconciliation: accepting source and target CSV files, selecting a record key, and explaining matched, missing, and mismatched records. The infrastructure track continues locally until a cloud exercise is explicitly approved and verified to stay within a no-cost boundary.
