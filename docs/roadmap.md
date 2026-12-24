@@ -4,7 +4,7 @@ This roadmap is intentionally ordered as vertical slices: each milestone should 
 
 ## Current repository state
 
-The default branch contains a React + TypeScript workspace, a .NET 10 API with health and CSV profiling endpoints, and backend, frontend, and documentation GitHub Actions workflows. The browser UI does not yet upload files or display profiles. The reconciliation engine and persistence are not implemented. Docker and local Kubernetes support are proposed in PR #8 and are not yet merged.
+The default branch contains a React + TypeScript workspace, a .NET 10 API with health and CSV profiling endpoints, Docker Compose and local Kubernetes manifests, and backend, frontend, documentation, and container GitHub Actions workflows. This branch adds browser CSV upload and profile rendering; it is proposed in an open pull request. Reconciliation and persistence are not implemented.
 
 ## Milestone 0 — Establish a runnable foundation
 
@@ -25,8 +25,8 @@ The default branch contains a React + TypeScript workspace, a .NET 10 API with h
 - [x] Accept CSV uploads with explicit file-size and row-count limits in the API.
 - [x] Parse headers and rows safely and reject malformed input.
 - [x] Profile row count, inferred column types, nulls, distinct values, and duplicate rows.
-- [ ] Connect browser file upload to the API.
-- [ ] Show a profile summary and column-level details in the UI.
+- [x] Connect browser file upload to the API (proposed in the current pull request).
+- [x] Show a profile summary and column-level details in the UI (proposed in the current pull request).
 - [ ] Expand tests for empty files, header-only files, quoted delimiters, embedded newlines, duplicate headers, malformed records, and limits.
 
 ## Milestone 2 — Two-dataset reconciliation
@@ -57,18 +57,19 @@ The default branch contains a React + TypeScript workspace, a .NET 10 API with h
 - [ ] Export discrepancy and profiling results to CSV.
 - [ ] Document retention, privacy, and deletion behavior.
 
-## Infrastructure track — Containers, Kubernetes, and AWS
+## Infrastructure track — Local containers and Kubernetes
 
-**Priority: P1 · Local foundation proposed in PR #8**
+**Priority: P1 · Local foundation implemented on main**
 
-- [ ] Build separate multi-stage Docker images for the API and frontend.
-- [ ] Run both applications together with Docker Compose.
-- [ ] Deploy both components to a local kind cluster using Kubernetes Deployments, Services, probes, and resource requests/limits.
-- [ ] Validate container builds and Compose configuration in GitHub Actions.
-- [ ] Add versioned image publishing to Amazon ECR only after an explicit AWS cost and IAM review.
-- [ ] Deploy to Amazon EKS only after local Kubernetes behavior is understood and a cost estimate is approved.
-- [ ] Add GitHub Actions OIDC federation, least-privilege IAM, rollout verification, and a documented teardown procedure.
-- [ ] Add observability and production hardening appropriate to the actual deployment.
+- [x] Build separate multi-stage Docker images for the API and frontend.
+- [x] Run both applications together with Docker Compose configuration.
+- [x] Add local kind manifests using Kubernetes Deployments, Services, probes, and resource requests/limits.
+- [x] Validate container builds and Compose configuration in GitHub Actions.
+- [ ] Run the Compose stack and deploy both services to kind locally; verify routing, probes, scaling, and recovery.
+- [ ] Add local Kubernetes smoke checks to CI if they provide reliable value without excessive runner usage.
+- [ ] Practice rolling updates, rollback, and resource tuning in the local cluster.
+
+AWS ECR, EKS, cloud credentials, and billable cloud deployment are out of scope for this project.
 
 No cloud resources, secrets, or paid services are created by the local infrastructure milestone.
 
