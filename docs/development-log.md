@@ -40,11 +40,21 @@
 - Extended the API smoke test to exercise quoted commas, embedded newlines, nulls, duplicate rows, type inference, and duplicate-header rejection.
 - PR #7 was merged. Backend build/smoke and documentation checks passed on the main push.
 
-## 2026-12-23 — Propose local Docker and Kubernetes development
+## 2026-12-23 — Add local Docker and Kubernetes development
 
 - Added multi-stage Dockerfiles for the .NET API and React frontend, with Nginx serving the frontend and proxying API requests.
 - Added a Docker Compose stack exposing the frontend at localhost:5173 and API health at localhost:5080.
 - Added local Kubernetes Deployments and ClusterIP Services for both components, with health probes and resource requests/limits.
 - Added a Kustomize base and a guide for building images, loading them into kind, applying manifests, checking rollouts, and cleaning up the local cluster.
 - Added a GitHub Actions workflow to validate Compose configuration and build both images; it does not push images or provision cloud resources.
-- This work is proposed in PR #8. Container builds and manifest application have not been locally executed in this session; GitHub Actions must verify the image builds before merge.
+- PR #8 was merged on December 23. The main-branch container workflow subsequently passed Compose validation and built both images. A local kind deployment has not yet been independently executed.
+
+
+## 2026-12-24 — Connect browser CSV profiling workflow (proposed)
+
+- Added a React CSV upload form that sends multipart FormData to POST /api/datasets/profile without manually setting the multipart Content-Type header.
+- Added loading and API-error states, including the API's optional source line number.
+- Rendered returned row count, duplicate count, and column-level type/null/distinct statistics.
+- Added component tests for a successful profile response and an API validation error.
+- Updated the roadmap and architecture to reflect merged PR #8 and this proposed browser integration.
+- Frontend CI must verify the TypeScript build and tests; no local execution is claimed.
