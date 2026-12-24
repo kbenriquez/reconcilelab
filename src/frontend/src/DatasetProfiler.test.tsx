@@ -30,7 +30,7 @@ describe("DatasetProfiler", () => {
 
     expect(await screen.findByText("Column profile")).toBeInTheDocument();
     expect(screen.getByText("order_id")).toBeInTheDocument();
-    expect(screen.getByText("number")).toBeInTheDocument();
+    expect(screen.getAllByText("number")).toHaveLength(2);
     expect(fetchMock).toHaveBeenCalledWith("/api/datasets/profile", expect.objectContaining({
       method: "POST",
       body: expect.any(FormData),
