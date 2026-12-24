@@ -23,15 +23,9 @@ The open infrastructure pull request adds:
 
 These resources are merged on the default branch. GitHub Actions successfully built both images and validated Compose configuration on the merge push. The Kubernetes configuration remains a local learning baseline; a local kind deployment has not yet been independently verified.
 
-## Optional cloud architecture (out of current project scope)
+## Cloud deployment boundary
 
-- **Registry:** Amazon ECR for versioned container images.
-- **Orchestration:** Amazon EKS for managed Kubernetes.
-- **Identity:** GitHub Actions OIDC federation and narrowly scoped AWS IAM roles; no long-lived AWS access keys in GitHub secrets.
-- **Observability:** CloudWatch logs and metrics, subject to a cost review.
-- **Infrastructure as code:** Terraform or OpenTofu after the local manifests and deployment flow are understood.
-
-No AWS resources or cloud credentials are provisioned by this repository workflow.
+AWS ECR, EKS, cloud credentials, and billable cloud resources are intentionally out of scope. The project uses Docker Compose and kind for local container and Kubernetes practice. The local cluster provides genuine Kubernetes API and controller behavior, but it does not simulate cloud-provider networking, managed control planes, or multi-machine production operations.
 
 ## First data-profiling vertical slice
 
