@@ -737,3 +737,48 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* CSV profiling workflow */
+.dataset-profiler {
+  margin: 0 0 28px;
+  padding: 20px;
+  border: 1px solid #e5eae9;
+  border-radius: 11px;
+  background: #fff;
+}
+.dataset-profiler .section-heading { margin-bottom: 15px; }
+.dataset-profiler h2, .profile-results h3 {
+  margin: 0;
+  color: #27394d;
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+}
+.upload-form { display: grid; gap: 10px; }
+.upload-form label { color: #526477; font-size: 12px; font-weight: 700; }
+.upload-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.upload-controls input { min-width: 0; flex: 1; color: #526477; font-size: 12px; }
+.upload-controls button {
+  border: 0; border-radius: 7px; padding: 10px 15px;
+  color: #fff; background: #347e72; font: inherit; font-size: 12px; font-weight: 700;
+  cursor: pointer;
+}
+.upload-controls button:disabled { cursor: not-allowed; opacity: .55; }
+.upload-error { margin: 0; color: #a33e36; font-size: 12px; }
+.profile-results { margin-top: 22px; }
+.profile-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+.profile-summary div { display: grid; gap: 5px; padding: 12px; border-radius: 8px; background: #f5f8f7; }
+.profile-summary span { color: #82909c; font-size: 9px; letter-spacing: .8px; }
+.profile-summary strong { color: #27394d; font-size: 21px; }
+.profile-results h3 { margin-bottom: 10px; font-size: 14px; }
+.profile-table-wrap { overflow-x: auto; }
+.profile-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
+.profile-table th, .profile-table td { padding: 10px 8px; border-bottom: 1px solid #edf0f2; white-space: nowrap; }
+.profile-table thead th { color: #82909c; font-size: 9px; letter-spacing: .5px; text-transform: uppercase; }
+.profile-table tbody th { color: #3b4e61; font-weight: 700; }
+.profile-table td { color: #667789; }
+@media (max-width: 700px) {
+  .upload-controls { align-items: stretch; flex-direction: column; }
+  .upload-controls button { width: 100%; }
+  .profile-summary { grid-template-columns: 1fr; }
+}
