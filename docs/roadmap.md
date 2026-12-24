@@ -57,7 +57,7 @@ The default branch contains a React + TypeScript workspace, a .NET 10 API with h
 - [ ] Export discrepancy and profiling results to CSV.
 - [ ] Document retention, privacy, and deletion behavior.
 
-## Infrastructure track — Containers, Kubernetes, and AWS
+## Infrastructure track — Local containers and Kubernetes
 
 **Priority: P1 · Local foundation implemented on main**
 
@@ -65,10 +65,11 @@ The default branch contains a React + TypeScript workspace, a .NET 10 API with h
 - [x] Run both applications together with Docker Compose configuration.
 - [x] Add local kind manifests using Kubernetes Deployments, Services, probes, and resource requests/limits.
 - [x] Validate container builds and Compose configuration in GitHub Actions.
-- [ ] Add versioned image publishing to Amazon ECR only after an explicit AWS cost and IAM review.
-- [ ] Deploy to Amazon EKS only after local Kubernetes behavior is understood and a cost estimate is approved.
-- [ ] Add GitHub Actions OIDC federation, least-privilege IAM, rollout verification, and a documented teardown procedure.
-- [ ] Add observability and production hardening appropriate to the actual deployment.
+- [ ] Run the Compose stack and deploy both services to kind locally; verify routing, probes, scaling, and recovery.
+- [ ] Add local Kubernetes smoke checks to CI if they provide reliable value without excessive runner usage.
+- [ ] Practice rolling updates, rollback, and resource tuning in the local cluster.
+
+AWS ECR, EKS, cloud credentials, and billable cloud deployment are out of scope for this project.
 
 No cloud resources, secrets, or paid services are created by the local infrastructure milestone.
 
