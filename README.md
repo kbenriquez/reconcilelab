@@ -23,7 +23,7 @@ ReconcileLab is a data quality and reconciliation platform intended to help team
 | Data profiling | Bounded CSV upload and browser profile view |
 | Containers | Docker images and Compose stack |
 | Orchestration | Local Kubernetes manifests using Kustomize |
-| Infrastructure as Code | Terraform with the local Docker provider (proposed in this branch) |
+| Infrastructure as Code | Terraform with the local Docker provider (local only) |
 | Cloud | No cloud deployment; AWS/OCI resources are not provisioned |
 | Persistence | PostgreSQL + Entity Framework Core planned |
 | Tests | Vitest + React Testing Library; API smoke test; container and Terraform validation workflows |

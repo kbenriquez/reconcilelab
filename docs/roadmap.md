@@ -69,7 +69,7 @@ The default branch contains a React + TypeScript workspace with browser-based CS
 - [x] Add local kind manifests using Kubernetes Deployments, Services, probes, and resource requests/limits.
 - [x] Validate container builds and Compose configuration in GitHub Actions.
 - [ ] Run the Compose stack and deploy both services to kind locally; verify routing, probes, scaling, and recovery.
-- [x] Add an optional Terraform module using the local Docker provider to manage the local network, images, and containers (configuration proposed in this branch).
+- [x] Add an optional Terraform module using the local Docker provider to manage the local network, images, and containers.
 - [ ] Apply and destroy the Terraform-managed stack on a developer machine; verify that cleanup removes the managed containers and network.
 - [ ] Practice Kubernetes rolling updates, rollback, and resource tuning in the local cluster.
 - [ ] Consider OCI Always Free only as a separately reviewed future exercise; no cloud provisioning is part of this project.
