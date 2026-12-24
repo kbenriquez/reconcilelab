@@ -4,12 +4,12 @@
 
 ReconcileLab has a React + TypeScript browser client and an ASP.NET Core REST API.
 
-- **Frontend:** a Vite-powered React application lives in src/frontend/. It currently provides Overview and Activity workspace views. Browser uploads and API integration are not implemented.
+- **Frontend:** a Vite-powered React application lives in src/frontend/. The current feature branch adds CSV upload and profile display; this change is not yet merged.
 - **API:** the .NET 10 project lives in src/backend/ReconcileLab.Api/. It exposes GET /health and POST /api/datasets/profile.
 - **CSV profiling:** the API validates bounded multipart uploads and computes row and column statistics. The service is separate from HTTP endpoint handling.
 - **Persistence:** no database is connected yet.
 
-## Proposed local container and Kubernetes architecture (PR #8)
+## Local container and Kubernetes architecture (merged PR #8)
 
 The open infrastructure pull request adds:
 
@@ -21,9 +21,9 @@ The open infrastructure pull request adds:
 - Readiness and liveness HTTP probes and CPU/memory requests and limits.
 - A GitHub Actions workflow to validate Compose configuration and build both images.
 
-These resources are proposed and must pass PR checks before they are considered part of the default branch. The Kubernetes configuration is a local learning baseline, not a production AWS deployment.
+These resources are merged on the default branch. GitHub Actions successfully built both images and validated Compose configuration on the merge push. The Kubernetes configuration remains a local learning baseline; a local kind deployment has not yet been independently verified.
 
-## Target cloud architecture
+## Optional cloud architecture (out of current project scope)
 
 - **Registry:** Amazon ECR for versioned container images.
 - **Orchestration:** Amazon EKS for managed Kubernetes.
@@ -57,7 +57,7 @@ Keep parsing/profiling independent of HTTP concerns so it can be tested with in-
 - Frontend workflow installs dependencies, runs Vitest/React Testing Library tests, and builds the production bundle.
 - Backend workflow builds the API and runs tests/api-health-smoke.sh.
 - Documentation workflow checks local Markdown links.
-- Container workflow proposed in PR #8 validates Compose configuration and builds both images; it does not push images or deploy to AWS.
+- Container workflow validates Compose configuration and builds both images; it does not push images or deploy to AWS.
 
 ## Production gaps
 
