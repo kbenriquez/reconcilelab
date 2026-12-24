@@ -1,22 +1,23 @@
 # Product and engineering roadmap
 
-This roadmap is intentionally ordered as vertical slices: each milestone should leave the repository in a runnable, demonstrable state. Product functionality remains the primary priority; infrastructure work supports repeatable delivery and interview-ready cloud skills.
+This roadmap is intentionally ordered as vertical slices: each milestone should leave the repository in a runnable, demonstrable state. Product functionality remains the primary priority; infrastructure work supports repeatable delivery and interview-ready engineering skills.
 
 ## Current repository state
 
-The default branch contains a React + TypeScript workspace, a .NET 10 API with health and CSV profiling endpoints, Docker Compose and local Kubernetes manifests, and backend, frontend, documentation, and container GitHub Actions workflows. This branch adds browser CSV upload and profile rendering; it is proposed in an open pull request. Reconciliation and persistence are not implemented.
+The default branch contains a React + TypeScript workspace with browser-based CSV upload and profile display, a .NET 10 API with health and CSV profiling endpoints, Docker Compose, and local Kubernetes manifests. An optional Terraform module manages the same Docker images and containers locally; it does not provision cloud resources. The reconciliation engine and persistence are not implemented.
 
 ## Milestone 0 — Establish a runnable foundation
 
 **Priority: P0 · In progress**
 
-- [x] Add a minimal React + TypeScript + Vite frontend that installs and builds.
+- [x] Add a React + TypeScript + Vite frontend that installs and builds.
 - [x] Add a minimal ASP.NET Core API and health endpoint.
-- [ ] Add a documented local development workflow and environment-variable example without secrets.
+- [ ] Add a documented environment-variable example if application configuration requires one; no secrets belong in the example.
 - [x] Add CI that builds and tests the backend and frontend.
 - [x] Add automated tests proving the application pipelines execute.
+- [x] Document API, frontend, Docker Compose, and local Kubernetes development workflows.
 
-**Not complete** until local development documentation and both application pipelines are fully verified.
+**Not complete** until both application pipelines and the documented local workflow have been verified end to end on a developer machine.
 
 ## Milestone 1 — Dataset intake and profiling
 
@@ -25,13 +26,15 @@ The default branch contains a React + TypeScript workspace, a .NET 10 API with h
 - [x] Accept CSV uploads with explicit file-size and row-count limits in the API.
 - [x] Parse headers and rows safely and reject malformed input.
 - [x] Profile row count, inferred column types, nulls, distinct values, and duplicate rows.
-- [x] Connect browser file upload to the API (proposed in the current pull request).
-- [x] Show a profile summary and column-level details in the UI (proposed in the current pull request).
-- [ ] Expand tests for empty files, header-only files, quoted delimiters, embedded newlines, duplicate headers, malformed records, and limits.
+- [x] Connect browser file upload to the API.
+- [x] Show a profile summary and column-level details in the UI.
+- [x] Add browser component tests for successful profile rendering and API validation errors.
+- [x] Exercise quoted delimiters, embedded newlines, nulls, duplicate rows, and duplicate-header rejection in the API smoke test.
+- [ ] Expand API tests for empty and header-only files, malformed quoting/rows, file-size boundaries, and row-count boundaries.
 
 ## Milestone 2 — Two-dataset reconciliation
 
-**Priority: P1 · Not started**
+**Priority: P1 · Not started · Next product milestone**
 
 - [ ] Upload source and target datasets.
 - [ ] Let users select a key column and map comparable fields.
@@ -57,21 +60,21 @@ The default branch contains a React + TypeScript workspace, a .NET 10 API with h
 - [ ] Export discrepancy and profiling results to CSV.
 - [ ] Document retention, privacy, and deletion behavior.
 
-## Infrastructure track — Local containers and Kubernetes
+## Infrastructure track — Local containers, Kubernetes, and Terraform
 
-**Priority: P1 · Local foundation implemented on main**
+**Priority: P1 · Local foundation implemented; local execution still needs verification**
 
 - [x] Build separate multi-stage Docker images for the API and frontend.
-- [x] Run both applications together with Docker Compose configuration.
+- [x] Define a Docker Compose stack for local development.
 - [x] Add local kind manifests using Kubernetes Deployments, Services, probes, and resource requests/limits.
 - [x] Validate container builds and Compose configuration in GitHub Actions.
 - [ ] Run the Compose stack and deploy both services to kind locally; verify routing, probes, scaling, and recovery.
-- [ ] Add local Kubernetes smoke checks to CI if they provide reliable value without excessive runner usage.
-- [ ] Practice rolling updates, rollback, and resource tuning in the local cluster.
+- [x] Add an optional Terraform module using the local Docker provider to manage the local network, images, and containers.
+- [ ] Apply and destroy the Terraform-managed stack on a developer machine; verify that cleanup removes the managed containers and network.
+- [ ] Practice Kubernetes rolling updates, rollback, and resource tuning in the local cluster.
+- [ ] Consider OCI Always Free only as a separately reviewed future exercise; no cloud provisioning is part of this project.
 
-AWS ECR, EKS, cloud credentials, and billable cloud deployment are out of scope for this project.
-
-No cloud resources, secrets, or paid services are created by the local infrastructure milestone.
+AWS ECR, EKS, OCI resources, cloud credentials, and billable cloud deployment are out of scope unless separately approved after a cost and teardown review. No cloud resources are created by the local infrastructure workflows.
 
 ## Delivery rules
 
@@ -80,4 +83,4 @@ No cloud resources, secrets, or paid services are created by the local infrastru
 - Prefer deterministic behavior and explicit limits over silent data coercion.
 - Every feature pull request includes appropriate tests and documentation.
 - Do not mark a milestone complete until its exit criteria are verified.
-- Never deploy billable AWS resources without a cost review and explicit approval.
+- Never provision cloud resources or run cloud apply/deploy commands without explicit approval and a verified cost boundary.
