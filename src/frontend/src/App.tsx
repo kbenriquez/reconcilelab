@@ -1,4 +1,5 @@
 import { useState } from "react";
+import DatasetProfiler from "./DatasetProfiler";
 
 type WorkspaceView = "overview" | "activity";
 
@@ -55,7 +56,7 @@ export default function App() {
             <span className="preview-dot" />
             Frontend preview
           </div>
-          <p>Connect your datasets when CSV intake is ready.</p>
+          <p>Upload a CSV to inspect its structure and data quality.</p>
         </div>
       </aside>
 
@@ -163,6 +164,8 @@ function OverviewView() {
         </div>
       </section>
 
+      <DatasetProfiler />
+
       <section className="metrics-section" aria-label="Workspace summary">
         <div className="metric-card">
           <span className="metric-label">COMPARISONS RUN</span>
@@ -199,7 +202,7 @@ function OverviewView() {
             Once dataset intake is available, your saved comparisons and their
             results will appear in this space.
           </p>
-          <span className="coming-soon-pill">CSV UPLOAD IS NEXT</span>
+          <span className="coming-soon-pill">CSV PROFILING AVAILABLE</span>
         </div>
       </section>
 
