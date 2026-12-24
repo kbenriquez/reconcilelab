@@ -36,7 +36,7 @@ These resources are a local learning baseline. The Kubernetes configuration has 
 
 ## Infrastructure as Code (local only)
 
-The current feature branch adds `infra/terraform/local-docker/`, which uses the open-source Docker provider to declare a local bridge network, build the existing API/frontend Dockerfiles, and manage two local containers. Outputs expose the frontend and API health URLs. The module binds published ports to loopback.
+The repository includes `infra/terraform/local-docker/`, which uses the open-source Docker provider to declare a local bridge network, build the existing API/frontend Dockerfiles, and manage two local containers. Outputs expose the frontend and API health URLs. The module binds published ports to loopback.
 
 Docker Compose remains the simplest local launcher. Terraform is an alternate, declarative lifecycle manager; do not run both launchers simultaneously because they use the same default host ports. The Terraform validation workflow runs formatting, provider initialization with no remote backend, and static configuration validation only. It does not run `plan`, `apply`, connect to Docker, or create infrastructure.
 

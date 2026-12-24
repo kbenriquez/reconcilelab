@@ -4,7 +4,7 @@ This roadmap is intentionally ordered as vertical slices: each milestone should 
 
 ## Current repository state
 
-The default branch contains a React + TypeScript workspace with browser-based CSV upload and profile display, a .NET 10 API with health and CSV profiling endpoints, Docker Compose, and local Kubernetes manifests. The current infrastructure branch adds an optional Terraform module that manages the same Docker images and containers locally; it does not provision cloud resources. The reconciliation engine and persistence are not implemented.
+The default branch contains a React + TypeScript workspace with browser-based CSV upload and profile display, a .NET 10 API with health and CSV profiling endpoints, Docker Compose, and local Kubernetes manifests. An optional Terraform module manages the same Docker images and containers locally; it does not provision cloud resources. The reconciliation engine and persistence are not implemented.
 
 ## Milestone 0 — Establish a runnable foundation
 
