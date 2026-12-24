@@ -4,7 +4,7 @@
 
 ReconcileLab is a data quality and reconciliation platform intended to help teams profile datasets, define validation rules, compare records across systems, investigate discrepancies, and communicate results.
 
-> **Current status (December 23, 2026):** the repository contains a React + TypeScript workspace, an ASP.NET Core .NET 10 API with health and CSV profiling endpoints, and GitHub Actions checks for backend, frontend, documentation, and container builds. Dockerfiles, a Compose stack, and local Kubernetes manifests are now included in a pull request; they are not merged or verified yet. The browser UI does not yet upload files or display profiles. The reconciliation engine and persistence are not implemented.
+> **Current status (December 24, 2026):** the repository contains a React + TypeScript workspace, an ASP.NET Core .NET 10 API with health and CSV profiling endpoints, Docker Compose, local Kubernetes manifests, and GitHub Actions checks for backend, frontend, documentation, and container builds. Browser CSV upload and profile display are proposed in an open pull request. The reconciliation engine and persistence are not implemented.
 
 ## Product goals
 
@@ -21,8 +21,8 @@ ReconcileLab is a data quality and reconciliation platform intended to help team
 | Web client | React + TypeScript + Vite |
 | API | ASP.NET Core on .NET 10 |
 | Data profiling | Bounded CSV upload and profile API |
-| Containers | Docker images and Compose stack proposed in PR #8 |
-| Orchestration | Local Kubernetes manifests using Kustomize proposed in PR #8 |
+| Containers | Docker images and Compose stack implemented |
+| Orchestration | Local Kubernetes manifests using Kustomize implemented |
 | Cloud | AWS ECR and EKS planned; no cloud resources provisioned |
 | Persistence | PostgreSQL + Entity Framework Core planned |
 | Tests | Vitest + React Testing Library; API smoke test; container image build workflow proposed |
@@ -54,11 +54,11 @@ Install Node.js 22 or later and npm, then run:
     npm install
     npm run dev
 
-Vite prints the local development URL. The current interface is a workspace foundation; browser upload and profile visualization remain outstanding.
+Vite prints the local development URL. The current interface includes CSV upload and profile visualization in the current feature branch, pending merge.
 
 ## Run with containers and local Kubernetes
 
-See [Local containers and Kubernetes](docs/local-containers-and-kubernetes.md) for the proposed Docker Compose and kind workflow. These instructions do not provision AWS resources.
+See [Local containers and Kubernetes](docs/local-containers-and-kubernetes.md) for the Docker Compose and kind workflow. These instructions do not provision AWS resources.
 
 ## Automated checks
 
