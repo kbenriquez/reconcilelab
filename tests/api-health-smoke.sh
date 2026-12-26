@@ -74,7 +74,8 @@ priority,1001,15.00
 standard,1002,20.00
 new-target,1004,9.00
 CSV
-curl --silent --show-error --fail -F "sourceFile=@$csv_file;type=text/csv" -F "targetFile=@$target_file;type=text/csv" -F "keyColumn=order_id" "$base_url/api/reconciliations" >"$response_file"
+status="$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' -F "sourceFile=@$csv_file;type=text/csv" -F "targetFile=@$target_file;type=text/csv" -F "keyColumn=order_id" "$base_url/api/reconciliations")"
+if [[ "$status" != "200" ]]; then echo "Reconciliation returned HTTP $status:" >&2; cat "$response_file" >&2; exit 1; fi
 python3 - "$response_file" <<'PY'
 import json
 import sys
