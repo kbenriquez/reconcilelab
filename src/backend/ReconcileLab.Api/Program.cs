@@ -37,7 +37,7 @@ app.MapPost("/api/datasets/profile", async (IFormFile? file, CsvProfiler profile
 .WithMetadata(new RequestSizeLimitAttribute(CsvProfiler.MaxFileBytes + 64 * 1024))
 .WithName("ProfileCsvDataset");
 
-app.MapPost("/api/reconciliations", (IFormFile? sourceFile, IFormFile? targetFile, string? keyColumn, CsvReconciler reconciler, CancellationToken cancellationToken) =>
+app.MapPost("/api/reconciliations", (IFormFile? sourceFile, IFormFile? targetFile, [FromForm] string? keyColumn, CsvReconciler reconciler, CancellationToken cancellationToken) =>
 {
     if (sourceFile is null || targetFile is null || sourceFile.Length == 0 || targetFile.Length == 0)
         return Results.BadRequest(new { error = "Select non-empty source and target CSV files." });
