@@ -1,83 +1,72 @@
 # Product and engineering roadmap
 
-This roadmap is intentionally ordered as vertical slices: each milestone should leave the repository in a runnable, demonstrable state. Product functionality remains the primary priority; infrastructure work supports repeatable delivery and interview-ready cloud skills.
+This roadmap is ordered as vertical slices. Product functionality is the priority; infrastructure supports repeatable delivery and cost-free engineering practice.
 
 ## Current repository state
 
-The default branch contains a React + TypeScript workspace, a .NET 10 API with health and CSV profiling endpoints, Docker Compose and local Kubernetes manifests, and backend, frontend, documentation, and container GitHub Actions workflows. This branch adds browser CSV upload and profile rendering; it is proposed in an open pull request. Reconciliation and persistence are not implemented.
+The default branch contains a React + TypeScript workspace, an ASP.NET Core .NET 10 API with health and CSV profiling endpoints, Docker Compose, local Kubernetes manifests, and backend, frontend, documentation, and container CI. The open PR #11 adds a backend two-dataset reconciliation API; it is not merged. PR #10 proposes a local Terraform-managed Docker stack; it is not merged. Browser reconciliation, persistence, and cloud deployment are not implemented.
 
-## Milestone 0 — Establish a runnable foundation
+## Milestone 0 — Runnable foundation
 
-**Priority: P0 · In progress**
-
-- [x] Add a minimal React + TypeScript + Vite frontend that installs and builds.
-- [x] Add a minimal ASP.NET Core API and health endpoint.
-- [ ] Add a documented local development workflow and environment-variable example without secrets.
-- [x] Add CI that builds and tests the backend and frontend.
-- [x] Add automated tests proving the application pipelines execute.
-
-**Not complete** until local development documentation and both application pipelines are fully verified.
+**Status: Core implemented; local verification remains**
+- [x] React + TypeScript + Vite frontend and ASP.NET Core API.
+- [x] Backend and frontend CI build/test workflows.
+- [x] Automated smoke and component tests.
+- [ ] Complete documented local end-to-end setup and runtime verification.
 
 ## Milestone 1 — Dataset intake and profiling
 
-**Priority: P0 · In progress**
-
-- [x] Accept CSV uploads with explicit file-size and row-count limits in the API.
-- [x] Parse headers and rows safely and reject malformed input.
-- [x] Profile row count, inferred column types, nulls, distinct values, and duplicate rows.
-- [x] Connect browser file upload to the API (proposed in the current pull request).
-- [x] Show a profile summary and column-level details in the UI (proposed in the current pull request).
-- [ ] Expand tests for empty files, header-only files, quoted delimiters, embedded newlines, duplicate headers, malformed records, and limits.
+**Status: Core implementation on main**
+- [x] Bounded CSV upload and parsing in the API.
+- [x] Row counts, inferred types, nulls, distinct values, and duplicate-row profiling.
+- [x] Browser upload and profile display.
+- [ ] Expand boundary tests for empty/header-only files, malformed records, and limits.
 
 ## Milestone 2 — Two-dataset reconciliation
 
-**Priority: P1 · Not started**
-
-- [ ] Upload source and target datasets.
-- [ ] Let users select a key column and map comparable fields.
-- [ ] Classify records as matched, source-only, target-only, or mismatched.
-- [ ] Show field-level differences with original values.
-- [ ] Test duplicate keys, missing keys, null keys, type differences, and deterministic output ordering.
+**Status: Backend API proposed in open PR #11; browser workflow not started**
+- [x] Backend matching engine and POST /api/reconciliations are implemented on PR #11's branch, not main.
+- [x] Classify matched, mismatched, source-only, and target-only records on that branch.
+- [x] Reject blank/duplicate keys and malformed or incompatible headers on that branch.
+- [ ] Merge only after review and successful required checks.
+- [ ] Add browser source/target upload and key selection.
+- [ ] Show discrepancy summaries and field-level differences in React.
+- [ ] Add configurable field mapping and comparison policies.
+- [ ] Extend tests for null keys, row/file limits, and additional edge cases.
 
 ## Milestone 3 — Rules and explainability
 
-**Priority: P1 · Not started**
-
-- [ ] Support reusable required, uniqueness, format, and allowed-value rules.
-- [ ] Explain each failed rule with a record/column reference.
-- [ ] Calculate transparent dataset quality metrics from rule outcomes.
-- [ ] Test rule boundaries and ensure scores are reproducible.
+**Status: Not started**
+- [ ] Required, uniqueness, format, and allowed-value rules.
+- [ ] Explain failures with record and column references.
+- [ ] Reproducible quality metrics and boundary tests.
 
 ## Milestone 4 — Saved work and reporting
 
-**Priority: P2 · Not started**
+**Status: Not started**
+- [ ] PostgreSQL persistence and Entity Framework Core.
+- [ ] Projects, mappings, rules, run history, and timestamps.
+- [ ] CSV discrepancy/profile exports.
+- [ ] Retention, privacy, and deletion behavior.
 
-- [ ] Persist projects, dataset metadata, mappings, rules, and run summaries.
-- [ ] Preserve run history and timestamps.
-- [ ] Export discrepancy and profiling results to CSV.
-- [ ] Document retention, privacy, and deletion behavior.
+## Infrastructure — Local containers and Kubernetes
 
-## Infrastructure track — Local containers and Kubernetes
+**Status: Local foundation implemented on main; runtime verification incomplete**
+- [x] Multi-stage API and frontend Docker images.
+- [x] Docker Compose configuration.
+- [x] Local Kubernetes Deployments, Services, probes, and resource requests/limits.
+- [x] CI validation/build workflows.
+- [ ] Run Compose and kind locally; verify routing, probes, scaling, and recovery.
+- [ ] Practice rolling updates, rollback, and resource tuning.
+- [ ] PR #10 proposes Terraform for local Docker only; its validation does not prove runtime startup.
 
-**Priority: P1 · Local foundation implemented on main**
-
-- [x] Build separate multi-stage Docker images for the API and frontend.
-- [x] Run both applications together with Docker Compose configuration.
-- [x] Add local kind manifests using Kubernetes Deployments, Services, probes, and resource requests/limits.
-- [x] Validate container builds and Compose configuration in GitHub Actions.
-- [ ] Run the Compose stack and deploy both services to kind locally; verify routing, probes, scaling, and recovery.
-- [ ] Add local Kubernetes smoke checks to CI if they provide reliable value without excessive runner usage.
-- [ ] Practice rolling updates, rollback, and resource tuning in the local cluster.
-
-AWS ECR, EKS, cloud credentials, and billable cloud deployment are out of scope for this project.
-
-No cloud resources, secrets, or paid services are created by the local infrastructure milestone.
+AWS ECR, EKS, cloud credentials, and billable cloud deployment remain out of scope.
 
 ## Delivery rules
 
-- Ship one small, reviewable vertical slice per pull request.
-- Keep uploaded data out of logs and never commit customer datasets.
-- Prefer deterministic behavior and explicit limits over silent data coercion.
-- Every feature pull request includes appropriate tests and documentation.
-- Do not mark a milestone complete until its exit criteria are verified.
-- Never deploy billable AWS resources without a cost review and explicit approval.
+- Ship focused, reviewable feature branches and pull requests.
+- Keep uploaded cell values out of logs and never commit customer datasets.
+- Prefer deterministic behavior and explicit limits over silent coercion.
+- Every feature PR includes appropriate tests and documentation.
+- Mark milestones complete only after exit criteria are verified.
+- Never provision billable cloud resources without a cost review and explicit approval.
