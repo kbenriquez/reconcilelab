@@ -2,17 +2,17 @@
 
 **Understand your data. Find what does not match. Fix it with confidence.**
 
-ReconcileLab is a data quality and reconciliation platform intended to help teams profile datasets, define validation rules, compare records across systems, investigate discrepancies, and communicate results.
+ReconcileLab is a data-quality and reconciliation platform intended to help teams profile datasets, define validation rules, compare records across systems, investigate discrepancies, and communicate results.
 
-> **Current status (December 24, 2026):** the repository contains a React + TypeScript workspace, an ASP.NET Core .NET 10 API with health and CSV profiling endpoints, Docker Compose, local Kubernetes manifests, and GitHub Actions checks for backend, frontend, documentation, and container builds. Browser CSV upload and profile display are proposed in an open pull request. The reconciliation engine and persistence are not implemented.
+> **Current status (December 27, 2026):** the default branch contains a React + TypeScript workspace, an ASP.NET Core .NET 10 API with health and CSV profiling endpoints, Docker Compose, local Kubernetes manifests, and GitHub Actions checks. PR #11 proposes a backend two-dataset reconciliation API; it is not merged. PR #10 proposes a local Terraform-managed Docker stack; it is not merged. Browser-based reconciliation, persistence, and cloud deployment are not implemented.
 
 ## Product goals
 
 - Make data quality measurable and explainable.
 - Help users compare two datasets without writing SQL.
 - Show exactly which records and fields differ.
-- Keep analysis reproducible with saved projects and audit history.
-- Demonstrate sound full-stack engineering, testing, cloud, and delivery practices.
+- Make analysis reproducible with saved projects and audit history.
+- Demonstrate sound full-stack engineering, testing, and delivery practices.
 
 ## Technology
 
@@ -20,21 +20,22 @@ ReconcileLab is a data quality and reconciliation platform intended to help team
 | --- | --- |
 | Web client | React + TypeScript + Vite |
 | API | ASP.NET Core on .NET 10 |
-| Data profiling | Bounded CSV upload and profile API |
-| Containers | Docker images and Compose stack implemented |
-| Orchestration | Local Kubernetes manifests using Kustomize implemented |
-| Cloud | No cloud deployment; Docker Compose and kind run locally |
+| Profiling | Bounded CSV upload and profile API, with browser UI |
+| Reconciliation | Backend API proposed in open PR #11; browser workflow not implemented |
+| Containers | Docker images and Compose configuration |
+| Orchestration | Local Kubernetes manifests using Kustomize |
+| Cloud | No cloud deployment; local-only learning |
 | Persistence | PostgreSQL + Entity Framework Core planned |
-| Tests | Vitest + React Testing Library; API smoke test; container image build workflow proposed |
+| Tests | Vitest + React Testing Library; API smoke tests; container build workflow |
 
 ## Repository layout
 
     .
     ├── .github/workflows/       # Backend, frontend, docs, and container CI
-    ├── deploy/kubernetes/       # Kubernetes manifests (PR #8)
+    ├── deploy/kubernetes/       # Local Kubernetes manifests
     ├── docs/                    # Product, architecture, roadmap, decisions
     ├── src/
-    │   ├── backend/             # ASP.NET Core API
+    │   ├── backend/             # ASP.NET Core API and profiling/reconciliation services
     │   └── frontend/            # React + TypeScript browser app
     └── tests/                   # API smoke and documentation tests
 
@@ -44,7 +45,7 @@ Install the .NET 10 SDK, then run:
 
     dotnet run --project src/backend/ReconcileLab.Api/ReconcileLab.Api.csproj
 
-The API exposes GET /health and POST /api/datasets/profile. The latter accepts a bounded multipart CSV upload and returns dataset and column statistics.
+The API exposes GET /health and POST /api/datasets/profile. The reconciliation endpoint is currently proposed on PR #11 and is not part of main until merged.
 
 ## Run the frontend locally
 
@@ -54,11 +55,11 @@ Install Node.js 22 or later and npm, then run:
     npm install
     npm run dev
 
-Vite prints the local development URL. The current interface includes CSV upload and profile visualization in the current feature branch, pending merge.
+The browser currently supports CSV upload and profiling. Two-dataset reconciliation UI is planned.
 
 ## Run with containers and local Kubernetes
 
-See [Local containers and Kubernetes](docs/local-containers-and-kubernetes.md) for the Docker Compose and kind workflow. These instructions do not provision AWS resources.
+See [Local containers and Kubernetes](docs/local-containers-and-kubernetes.md) for Docker Compose and kind instructions. These workflows do not provision AWS resources.
 
 ## Automated checks
 
@@ -85,7 +86,8 @@ Run frontend tests and build:
 - Every feature should include appropriate tests and documentation.
 - Do not commit secrets, real customer data, or personally identifiable information.
 - Keep sample datasets synthetic and small.
-- Update the development log when a feature is completed.
+- Update the roadmap and development log when capabilities change.
+- Keep cloud work local and cost-free unless separately approved.
 
 ## Roadmap and architecture
 
@@ -93,4 +95,4 @@ Run frontend tests and build:
 - [Architecture](docs/architecture.md)
 - [Development log](docs/development-log.md)
 
-The next product milestone is connecting the browser UI to the CSV profiling API. The infrastructure track is establishing a reproducible local container and Kubernetes workflow before any AWS deployment.
+The next product step is completing review and CI for PR #11, then connecting its reconciliation API to the React interface.
