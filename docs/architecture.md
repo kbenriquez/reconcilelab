@@ -4,38 +4,47 @@
 
 ReconcileLab has a React + TypeScript browser client and an ASP.NET Core REST API.
 
-- **Frontend:** a Vite-powered React application lives in src/frontend/. The current feature branch adds CSV upload and profile display; this change is not yet merged.
-- **API:** the .NET 10 project lives in src/backend/ReconcileLab.Api/. It exposes GET /health and POST /api/datasets/profile.
-- **CSV profiling:** the API validates bounded multipart uploads and computes row and column statistics. The service is separate from HTTP endpoint handling.
-- **Persistence:** no database is connected yet.
+- **Frontend:** a Vite-powered React application lives in `src/frontend/`. It provides the workspace and a CSV upload/profile view.
+- **API:** the .NET 10 project lives in `src/backend/ReconcileLab.Api/`. It exposes `GET /health` and `POST /api/datasets/profile`.
+- **CSV profiling:** the API validates bounded multipart uploads and computes row and column statistics. The profiling service is separate from HTTP endpoint handling.
+- **Persistence:** no database is connected yet; uploaded data is processed in the request and is not saved as a project.
 
-## Local container and Kubernetes architecture (merged PR #8)
+## CSV profiling request flow
 
-The open infrastructure pull request adds:
+1. A user selects a CSV file in the React interface.
+2. The browser sends it as multipart form data to `POST /api/datasets/profile`.
+3. In the container setup, Nginx forwards `/api/` requests to the API service over the internal Docker/Kubernetes network.
+4. ASP.NET Core validates the file size and delegates CSV parsing/profile work to `CsvProfiler`.
+5. The API returns JSON containing row count, duplicate-row count, and column statistics.
+6. React renders the summary and column profile, or an error message if the request fails.
+
+Keep parsing and profiling independent of HTTP concerns so the core behavior can be tested with in-memory streams. Uploaded files and cell contents must not be written to logs.
+
+## Local container and Kubernetes architecture
+
+The repository includes:
 
 - A multi-stage .NET Dockerfile that publishes the API with the SDK image and runs it in the smaller ASP.NET runtime image.
 - A multi-stage frontend Dockerfile that builds Vite assets with Node.js and serves them with Nginx.
-- An Nginx reverse proxy for /api/ requests to the API service.
+- An Nginx reverse proxy for `/api/` requests to the API service.
 - A Docker Compose file for running the frontend and API together.
 - Kubernetes Deployments and ClusterIP Services, grouped with Kustomize.
 - Readiness and liveness HTTP probes and CPU/memory requests and limits.
 - A GitHub Actions workflow to validate Compose configuration and build both images.
 
-These resources are merged on the default branch. GitHub Actions successfully built both images and validated Compose configuration on the merge push. The Kubernetes configuration remains a local learning baseline; a local kind deployment has not yet been independently verified.
+These resources are a local learning baseline. The Kubernetes configuration has not yet been independently verified in a local kind cluster.
+
+## Infrastructure as Code (local only)
+
+The repository includes `infra/terraform/local-docker/`, which uses the open-source Docker provider to declare a local bridge network, build the existing API/frontend Dockerfiles, and manage two local containers. Outputs expose the frontend and API health URLs. The module binds published ports to loopback.
+
+Docker Compose remains the simplest local launcher. Terraform is an alternate, declarative lifecycle manager; do not run both launchers simultaneously because they use the same default host ports. The Terraform validation workflow runs formatting, provider initialization with no remote backend, and static configuration validation only. It does not run `plan`, `apply`, connect to Docker, or create infrastructure.
 
 ## Cloud deployment boundary
 
-AWS ECR, EKS, cloud credentials, and billable cloud resources are intentionally out of scope. The project uses Docker Compose and kind for local container and Kubernetes practice. The local cluster provides genuine Kubernetes API and controller behavior, but it does not simulate cloud-provider networking, managed control planes, or multi-machine production operations.
+No AWS or Oracle Cloud resources, credentials, registries, managed Kubernetes clusters, or billable services are configured. OCI service names may be used for future learning comparisons, but this repository does not claim an OCI deployment. A future cloud exercise requires an explicit cost/eligibility review and a documented teardown procedure before any provisioning.
 
-## First data-profiling vertical slice
-
-1. Browser sends a CSV file to an API upload endpoint (not yet connected in the UI).
-2. API validates file size and parses CSV data without silently dropping malformed rows.
-3. A profiling service computes row and column statistics.
-4. API returns a structured profile response.
-5. UI will render summary metrics and column details.
-
-Keep parsing/profiling independent of HTTP concerns so it can be tested with in-memory inputs.
+A local kind cluster provides genuine Kubernetes API and controller behavior, but it does not simulate cloud-provider networking, managed control planes, or multi-machine production operations.
 
 ## Data handling principles
 
@@ -49,9 +58,10 @@ Keep parsing/profiling independent of HTTP concerns so it can be tested with in-
 ## Automated checks
 
 - Frontend workflow installs dependencies, runs Vitest/React Testing Library tests, and builds the production bundle.
-- Backend workflow builds the API and runs tests/api-health-smoke.sh.
+- Backend workflow builds the API and runs `tests/api-health-smoke.sh`.
 - Documentation workflow checks local Markdown links.
-- Container workflow validates Compose configuration and builds both images; it does not push images or deploy to AWS.
+- Container workflow validates Compose configuration and builds both images; it does not push images or deploy to a cloud.
+- Terraform workflow checks formatting, initializes the local Docker provider without a remote backend, and validates the configuration; it does not plan or apply resources.
 
 ## Production gaps
 

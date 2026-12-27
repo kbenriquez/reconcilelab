@@ -49,12 +49,18 @@
 - Added a GitHub Actions workflow to validate Compose configuration and build both images; it does not push images or provision cloud resources.
 - PR #8 was merged on December 23. The main-branch container workflow subsequently passed Compose validation and built both images. A local kind deployment has not yet been independently executed.
 
-
-## 2026-12-24 — Connect browser CSV profiling workflow (proposed)
+## 2026-12-24 — Connect browser CSV profiling workflow
 
 - Added a React CSV upload form that sends multipart FormData to POST /api/datasets/profile without manually setting the multipart Content-Type header.
 - Added loading and API-error states, including the API's optional source line number.
 - Rendered returned row count, duplicate count, and column-level type/null/distinct statistics.
 - Added component tests for a successful profile response and an API validation error.
-- Updated the roadmap and architecture to reflect merged PR #8 and this proposed browser integration.
-- Frontend CI must verify the TypeScript build and tests; no local execution is claimed.
+- PR #9 was merged on December 24. Frontend, documentation, and container workflows passed on the merge commit; the backend workflow was not triggered by that frontend/documentation-only change.
+
+## 2026-12-24 — Add local Terraform-based Docker infrastructure (proposed)
+
+- Added an optional Terraform module using the local Docker provider to define the application's Docker network, build the existing API and frontend images, and manage both containers.
+- Bound published container ports to the host loopback interface and added configurable host ports and outputs.
+- Added Terraform CI for formatting, provider initialization without a remote backend, and configuration validation. The workflow does not run plan/apply or connect to Docker.
+- Documented the Terraform lifecycle, local state handling, cleanup, and OCI service equivalents as future learning topics only.
+- No cloud resources, cloud credentials, paid services, or application dependencies were added. Local Terraform apply has not been run in this session.
