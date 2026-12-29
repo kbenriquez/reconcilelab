@@ -1,5 +1,6 @@
 import { useState } from "react";
 import DatasetProfiler from "./DatasetProfiler";
+import ReconciliationWorkbench from "./ReconciliationWorkbench";
 
 type WorkspaceView = "overview" | "activity";
 
@@ -165,24 +166,7 @@ function OverviewView() {
       </section>
 
       <DatasetProfiler />
-
-      <section className="metrics-section" aria-label="Workspace summary">
-        <div className="metric-card">
-          <span className="metric-label">COMPARISONS RUN</span>
-          <strong>—</strong>
-          <span className="metric-detail">No runs yet</span>
-        </div>
-        <div className="metric-card">
-          <span className="metric-label">RECORDS REVIEWED</span>
-          <strong>—</strong>
-          <span className="metric-detail">Waiting for your data</span>
-        </div>
-        <div className="metric-card">
-          <span className="metric-label">ISSUES IDENTIFIED</span>
-          <strong>—</strong>
-          <span className="metric-detail">Nothing to report yet</span>
-        </div>
-      </section>
+      <ReconciliationWorkbench />
 
       <section className="workspace-section">
         <div className="section-heading">
@@ -190,33 +174,12 @@ function OverviewView() {
             <p className="eyebrow">YOUR WORKSPACE</p>
             <h2>Recent comparisons</h2>
           </div>
-          <span className="section-count">0 TOTAL</span>
+          <span className="section-count">NOT SAVED YET</span>
         </div>
-
         <div className="empty-state">
-          <div className="empty-icon" aria-hidden="true">
-            ⇄
-          </div>
-          <h3>Your first comparison starts here</h3>
-          <p>
-            Once dataset intake is available, your saved comparisons and their
-            results will appear in this space.
-          </p>
-          <span className="coming-soon-pill">CSV PROFILING AVAILABLE</span>
-        </div>
-      </section>
-
-      <section className="next-step-card">
-        <div className="next-step-icon" aria-hidden="true">
-          ↗
-        </div>
-        <div>
-          <p className="eyebrow">UP NEXT</p>
-          <h2>Bring your data into ReconcileLab</h2>
-          <p>
-            The next milestone adds safe CSV upload, parsing, and a profile of
-            each dataset before records are compared.
-          </p>
+          <div className="empty-icon" aria-hidden="true">⇄</div>
+          <h3>Comparison history is not available yet</h3>
+          <p>Run a reconciliation above to inspect results. Saved projects and history will arrive with persistence.</p>
         </div>
       </section>
     </>
