@@ -21,7 +21,6 @@ case-folded. The response separates exact matches, records with field-level
 differences, source-only keys, and target-only keys. Key lists and mismatch
 records are sorted ordinally for reproducible output.
 
-The endpoint processes files in memory and does not persist or log cell values.
-This initial API slice does not yet provide browser reconciliation UI, custom
-field mapping, fuzzy matching, numeric tolerances, authentication, or
-production storage/retention controls.
+The endpoint processes files in memory and does not persist or log cell values. The browser workbench submits both files and the selected key, then displays summary counts, field-level differences, and source-only/target-only keys. It does not save runs or datasets.
+
+Custom field mapping, fuzzy matching, numeric tolerances, authentication, and production storage/retention controls are not yet implemented.
