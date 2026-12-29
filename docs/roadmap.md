@@ -4,7 +4,7 @@ This roadmap is intentionally ordered as vertical slices: each milestone should 
 
 ## Current repository state
 
-The default branch contains a React + TypeScript workspace with browser-based CSV upload and profile display, a .NET 10 API with health and CSV profiling endpoints, Docker Compose, and local Kubernetes manifests. An optional Terraform module manages the same Docker images and containers locally; it does not provision cloud resources. The reconciliation engine and persistence are not implemented.
+The default branch contains a React + TypeScript workspace with browser-based CSV upload and profile display, a .NET 10 API with health and CSV profiling endpoints, Docker Compose, and local Kubernetes manifests. An optional Terraform module manages the same Docker images and containers locally; it does not provision cloud resources. The reconciliation API is implemented on `main`; the browser workflow is proposed in an open pull request. Persistence is not implemented.
 
 ## Milestone 0 — Establish a runnable foundation
 
@@ -34,13 +34,16 @@ The default branch contains a React + TypeScript workspace with browser-based CS
 
 ## Milestone 2 — Two-dataset reconciliation
 
-**Priority: P1 · Not started · Next product milestone**
+**Priority: P1 · In progress · API implemented; browser workflow under review**
 
-- [ ] Upload source and target datasets.
-- [ ] Let users select a key column and map comparable fields.
-- [ ] Classify records as matched, source-only, target-only, or mismatched.
-- [ ] Show field-level differences with original values.
-- [ ] Test duplicate keys, missing keys, null keys, type differences, and deterministic output ordering.
+- [x] Accept source and target CSV files through `POST /api/reconciliations` with explicit file and row limits.
+- [x] Match records by a selected, unique, non-empty key and reject duplicate or blank keys.
+- [x] Classify records as matched, source-only, target-only, or mismatched with field-level differences.
+- [x] Return deterministic key ordering and exact ordinal field comparisons.
+- [x] Add a browser form for two files and a matching key, with summary counts and discrepancy details (proposed in the current pull request).
+- [x] Add frontend tests for successful submission, API validation errors, and disabled submission until required inputs exist (proposed in the current pull request).
+- [ ] Add configurable field mapping, numeric tolerances, and case/whitespace comparison policies.
+- [ ] Add API boundary tests for empty/header-only files, malformed quoting, file-size and row-count limits.
 
 ## Milestone 3 — Rules and explainability
 
