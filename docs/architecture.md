@@ -18,6 +18,17 @@ ReconcileLab has a React + TypeScript browser client and an ASP.NET Core REST AP
 5. The API returns JSON containing row count, duplicate-row count, and column statistics.
 6. React renders the summary and column profile, or an error message if the request fails.
 
+## Reconciliation request and export flow
+
+1. A user selects source and target CSV files and enters the shared record key column in the reconciliation workbench.
+2. The browser sends both files and the key as multipart form data to `POST /api/reconciliations`.
+3. `CsvReconciler` validates headers and unique, non-empty keys, indexes both datasets, and returns matched, mismatched, source-only, and target-only records with field-level differences.
+4. React renders the returned counts and discrepancy details.
+5. When discrepancies exist, the user can export a CSV report containing each differing field and each missing record.
+6. The export helper quotes CSV cells and prefixes potentially executable spreadsheet formulas with an apostrophe. This reduces formula-injection risk when reports are opened in spreadsheet software.
+
+The report is generated in the browser from the current response; it is not persisted or stored on the server.
+
 Keep parsing and profiling independent of HTTP concerns so the core behavior can be tested with in-memory streams. Uploaded files and cell contents must not be written to logs.
 
 ## Local container and Kubernetes architecture
