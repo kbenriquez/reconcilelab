@@ -1,16 +1,6 @@
 import { useState, type FormEvent } from "react";
+import { downloadReconciliationCsv, type ReconciliationResult } from "./reconciliationExport";
 
-type FieldDifference = { column: string; sourceValue: string; targetValue: string };
-type RecordMismatch = { key: string; differences: FieldDifference[] };
-type ReconciliationResult = {
-  keyColumn: string;
-  sourceRowCount: number;
-  targetRowCount: number;
-  matchedKeys: string[];
-  mismatchedRecords: RecordMismatch[];
-  sourceOnlyKeys: string[];
-  targetOnlyKeys: string[];
-};
 type ApiError = { error?: string; lineNumber?: number };
 
 export default function ReconciliationWorkbench() {
@@ -101,6 +91,12 @@ export default function ReconciliationWorkbench() {
 
       {result && (
         <div className="reconciliation-results" aria-live="polite">
+          <div className="reconciliation-results-actions">
+            <button className="reconciliation-export-button" type="button"
+              onClick={() => downloadReconciliationCsv(result)} disabled={issueCount === 0}>
+              Export discrepancies CSV
+            </button>
+          </div>
           <div className="reconciliation-summary">
             <div><span>MATCHED</span><strong>{result.matchedKeys.length.toLocaleString()}</strong></div>
             <div><span>MISMATCHED</span><strong>{result.mismatchedRecords.length.toLocaleString()}</strong></div>
