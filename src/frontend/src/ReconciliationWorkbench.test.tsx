@@ -79,10 +79,10 @@ describe("ReconciliationWorkbench", () => {
 
     render(<ReconciliationWorkbench />);
     fireEvent.change(screen.getByLabelText(/source dataset/i), {
-      target: { files: [new File(["customer_id,amount\\n1,10"], "source.csv", { type: "text/csv" })] },
+      target: { files: [new File(["customer_id,amount\n1,10"], "source.csv", { type: "text/csv" })] },
     });
     fireEvent.change(screen.getByLabelText(/target dataset/i), {
-      target: { files: [new File(["customer_id,amount\\n1,12"], "target.csv", { type: "text/csv" })] },
+      target: { files: [new File(["customer_id,amount\n1,12"], "target.csv", { type: "text/csv" })] },
     });
     fireEvent.click(screen.getByRole("button", { name: /run reconciliation/i }));
     fireEvent.click(await screen.findByRole("button", { name: /export discrepancies csv/i }));
