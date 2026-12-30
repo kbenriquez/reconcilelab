@@ -61,4 +61,35 @@ describe("ReconciliationWorkbench", () => {
     render(<ReconciliationWorkbench />);
     expect(screen.getByRole("button", { name: /run reconciliation/i })).toBeDisabled();
   });
+  it("downloads a discrepancy report after a successful reconciliation", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        keyColumn: "customer_id", sourceRowCount: 1, targetRowCount: 1,
+        matchedKeys: [], mismatchedRecords: [{ key: "1", differences: [
+          { column: "amount", sourceValue: "10", targetValue: "12" },
+        ] }], sourceOnlyKeys: [], targetOnlyKeys: [],
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const createUrl = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:reconciliation");
+    const revokeUrl = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+
+    render(<ReconciliationWorkbench />);
+    fireEvent.change(screen.getByLabelText(/source dataset/i), {
+      target: { files: [new File(["customer_id,amount\\n1,10"], "source.csv", { type: "text/csv" })] },
+    });
+    fireEvent.change(screen.getByLabelText(/target dataset/i), {
+      target: { files: [new File(["customer_id,amount\\n1,12"], "target.csv", { type: "text/csv" })] },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /run reconciliation/i }));
+    fireEvent.click(await screen.findByRole("button", { name: /export discrepancies csv/i }));
+
+    expect(createUrl).toHaveBeenCalledOnce();
+    expect(click).toHaveBeenCalledOnce();
+    expect(revokeUrl).toHaveBeenCalledWith("blob:reconciliation");
+    expect(createUrl.mock.results[0].value).toBe("blob:reconciliation");
+  });
+
 });
