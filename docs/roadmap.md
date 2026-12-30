@@ -4,7 +4,7 @@ This roadmap is intentionally ordered as vertical slices: each milestone should 
 
 ## Current repository state
 
-The default branch contains a React + TypeScript workspace with browser-based CSV upload and profile display, a .NET 10 API with health and CSV profiling endpoints, Docker Compose, and local Kubernetes manifests. An optional Terraform module manages the same Docker images and containers locally; it does not provision cloud resources. The reconciliation API is implemented on `main`; the browser workflow is proposed in an open pull request. Persistence is not implemented.
+The default branch contains a React + TypeScript workspace with browser-based CSV profiling and two-dataset reconciliation, a .NET 10 API with health, profiling, and reconciliation endpoints, Docker Compose, and local Kubernetes manifests. An optional Terraform module manages the same Docker images and containers locally; it does not provision cloud resources. Reconciliation results can be exported as a CSV discrepancy report. Persistence is not implemented.
 
 ## Milestone 0 — Establish a runnable foundation
 
@@ -41,8 +41,10 @@ The default branch contains a React + TypeScript workspace with browser-based CS
 - [x] Classify records as matched, source-only, target-only, or mismatched with field-level differences.
 - [x] Return deterministic key ordering and exact ordinal field comparisons.
 - [x] Add a browser form for two files and a matching key, with summary counts and discrepancy details (proposed in the current pull request).
-- [x] Add frontend tests for successful submission, API validation errors, and disabled submission until required inputs exist (proposed in the current pull request).
+- [x] Add frontend tests for successful submission, API validation errors, and disabled submission until required inputs exist.
+- [x] Export mismatched and missing records to a spreadsheet-safe CSV discrepancy report.
 - [ ] Add configurable field mapping, numeric tolerances, and case/whitespace comparison policies.
+- [ ] Add result filtering, pagination, and large-report handling.
 - [ ] Add API boundary tests for empty/header-only files, malformed quoting, file-size and row-count limits.
 
 ## Milestone 3 — Rules and explainability
