@@ -13,9 +13,9 @@ describe("ReconcileLab workspace", () => {
         name: /see what matches\. find what doesn't\./i,
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText("No runs yet")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Compare two CSV datasets" })).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Your first comparison starts here" }),
+      screen.getByRole("heading", { name: "Comparison history is not available yet" }),
     ).toBeInTheDocument();
   });
 

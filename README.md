@@ -4,7 +4,7 @@
 
 ReconcileLab is a data quality and reconciliation platform intended to help teams profile datasets, define validation rules, compare records across systems, investigate discrepancies, and communicate results.
 
-> **Current status (December 24, 2026):** the default branch contains a React + TypeScript workspace with browser-based CSV upload and profile display, an ASP.NET Core .NET 10 API with health and CSV profiling endpoints, Docker Compose, local Kubernetes manifests, and GitHub Actions checks for backend, frontend, documentation, and container builds. The repository also includes an optional local-only Terraform configuration for Docker infrastructure; it does not provision cloud resources. The reconciliation engine and persistence are not implemented.
+> **Current status (December 24, 2026):** the default branch contains a React + TypeScript workspace with browser-based CSV upload and profile display, an ASP.NET Core .NET 10 API with health and CSV profiling endpoints, Docker Compose, local Kubernetes manifests, and GitHub Actions checks for backend, frontend, documentation, and container builds. The repository also includes an optional local-only Terraform configuration for Docker infrastructure; it does not provision cloud resources. The reconciliation API is implemented; a browser reconciliation workflow is under review in an open pull request. Persistence is not implemented.
 
 ## Product goals
 
@@ -56,7 +56,7 @@ Install Node.js 22 or later and npm, then run:
     npm install
     npm run dev
 
-The Vite development server prints its local URL. The Overview screen includes CSV upload and renders the profile returned by the API when the frontend is run through the container Nginx proxy.
+The Vite development server prints its local URL. The Overview screen includes single-file profiling and a two-file reconciliation workbench. The workbench posts both CSV files and a selected key to `/api/reconciliations` and displays the returned comparison; saved history is not available.
 
 ## Run with containers and local Kubernetes
 
@@ -109,4 +109,4 @@ Validate the Terraform configuration:
 - [Local container and Kubernetes guide](docs/local-containers-and-kubernetes.md)
 - [Infrastructure as Code guide](docs/infrastructure-as-code.md)
 
-The next product milestone is two-dataset reconciliation: accepting source and target CSV files, selecting a record key, and explaining matched, missing, and mismatched records. The infrastructure track remains local; no cloud resources or credentials are required.
+The next product milestone is to complete and verify the browser reconciliation workflow, then add configurable comparison policies and stronger API boundary tests. The infrastructure track remains local; no cloud resources or credentials are required.
