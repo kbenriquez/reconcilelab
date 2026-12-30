@@ -26,7 +26,7 @@ describe("buildReconciliationCsv", () => {
       '"source_only","3","","",""',
       '"target_only","4","","",""',
       "",
-    ].join("\r\n"));
+    ].join("\\r\\n"));
   });
 
   it("neutralizes spreadsheet formula prefixes in untrusted text", () => {
@@ -45,9 +45,9 @@ describe("buildReconciliationCsv", () => {
     };
 
     const csv = buildReconciliationCsv(formulaResult);
-    expect(csv).toContain('"'=HYPERLINK(""https://example.test"")"');
-    expect(csv).toContain('"'+SUM(1,1)"');
-    expect(csv).toContain('"-2"');
+    expect(csv).toContain("\"'=HYPERLINK(\"\"https://example.test\"\")\"");
+    expect(csv).toContain("\"'+SUM(1,1)\"");
+    expect(csv).toContain("\"-2\"");
   });
 
   it("returns a header-only report when there are no discrepancies", () => {
@@ -58,7 +58,7 @@ describe("buildReconciliationCsv", () => {
       targetOnlyKeys: [],
     };
     expect(buildReconciliationCsv(cleanResult)).toBe(
-      '"status","record_key","column","source_value","target_value"\r\n',
+      '"status","record_key","column","source_value","target_value"\\r\\n',
     );
   });
 });
