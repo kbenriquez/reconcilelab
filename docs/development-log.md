@@ -64,3 +64,13 @@
 - Added Terraform CI for formatting, provider initialization without a remote backend, and configuration validation. The workflow does not run plan/apply or connect to Docker.
 - Documented the Terraform lifecycle, local state handling, cleanup, and OCI service equivalents as future learning topics only.
 - No cloud resources, cloud credentials, paid services, or application dependencies were added. Local Terraform apply has not been run in this session.
+
+
+## 2026-12-30 — Add downloadable reconciliation discrepancy reports
+
+- Inspected the repository, roadmap, branches, open issues, pull requests, and latest CI before selecting the next product improvement.
+- Added a browser-side CSV export for field-level mismatches and source-only/target-only records.
+- Quoted every cell and escaped embedded quotes; added spreadsheet formula-prefix protection for untrusted values.
+- Added unit tests for CSV shape, quote escaping, formula safety, and clean results, plus a component test for the download action.
+- Updated the roadmap, architecture flow, and README to reflect the current merged reconciliation UI and export capability.
+- Changes are proposed in a feature branch; CI results are pending until GitHub Actions completes.
