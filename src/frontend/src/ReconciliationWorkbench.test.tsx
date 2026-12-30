@@ -72,8 +72,9 @@ describe("ReconciliationWorkbench", () => {
       }),
     });
     vi.stubGlobal("fetch", fetchMock);
-    const createUrl = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:reconciliation");
-    const revokeUrl = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    const createUrl = vi.fn().mockReturnValue("blob:reconciliation");
+    const revokeUrl = vi.fn();
+    vi.stubGlobal("URL", { createObjectURL: createUrl, revokeObjectURL: revokeUrl });
     const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
 
     render(<ReconciliationWorkbench />);
@@ -89,7 +90,6 @@ describe("ReconciliationWorkbench", () => {
     expect(createUrl).toHaveBeenCalledOnce();
     expect(click).toHaveBeenCalledOnce();
     expect(revokeUrl).toHaveBeenCalledWith("blob:reconciliation");
-    expect(createUrl.mock.results[0].value).toBe("blob:reconciliation");
   });
 
 });
