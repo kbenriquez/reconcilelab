@@ -106,10 +106,10 @@ describe("ReconciliationWorkbench", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<ReconciliationWorkbench />);
     fireEvent.change(screen.getByLabelText(/source dataset/i), {
-      target: { files: [new File(["customer_id,status\\n1,Active"], "source.csv", { type: "text/csv" })] },
+      target: { files: [new File(["customer_id,status\n1,Active"], "source.csv", { type: "text/csv" })] },
     });
     fireEvent.change(screen.getByLabelText(/target dataset/i), {
-      target: { files: [new File(["customer_id,status\\n1,active"], "target.csv", { type: "text/csv" })] },
+      target: { files: [new File(["customer_id,status\n1,active"], "target.csv", { type: "text/csv" })] },
     });
     fireEvent.click(screen.getByLabelText(/ignore capitalization/i));
     fireEvent.click(screen.getByLabelText(/ignore leading and trailing whitespace/i));
