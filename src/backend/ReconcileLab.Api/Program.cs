@@ -37,7 +37,14 @@ app.MapPost("/api/datasets/profile", async (IFormFile? file, CsvProfiler profile
 .WithMetadata(new RequestSizeLimitAttribute(CsvProfiler.MaxFileBytes + 64 * 1024))
 .WithName("ProfileCsvDataset");
 
-app.MapPost("/api/reconciliations", (IFormFile? sourceFile, IFormFile? targetFile, [FromForm] string? keyColumn, CsvReconciler reconciler, CancellationToken cancellationToken) =>
+app.MapPost("/api/reconciliations", (
+    IFormFile? sourceFile,
+    IFormFile? targetFile,
+    [FromForm] string? keyColumn,
+    [FromForm] bool? ignoreCase,
+    [FromForm] bool? trimWhitespace,
+    CsvReconciler reconciler,
+    CancellationToken cancellationToken) =>
 {
     if (sourceFile is null || targetFile is null || sourceFile.Length == 0 || targetFile.Length == 0)
         return Results.BadRequest(new { error = "Select non-empty source and target CSV files." });
@@ -49,7 +56,8 @@ app.MapPost("/api/reconciliations", (IFormFile? sourceFile, IFormFile? targetFil
     {
         using var source = sourceFile.OpenReadStream();
         using var target = targetFile.OpenReadStream();
-        return Results.Ok(reconciler.Reconcile(source, target, keyColumn ?? "", cancellationToken));
+        var options = new ReconciliationOptions(ignoreCase ?? false, trimWhitespace ?? false);
+        return Results.Ok(reconciler.Reconcile(source, target, keyColumn ?? "", options, cancellationToken));
     }
     catch (CsvReconciliationException exception)
     {
