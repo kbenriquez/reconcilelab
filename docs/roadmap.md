@@ -34,16 +34,16 @@ The default branch contains a React + TypeScript workspace with browser-based CS
 
 ## Milestone 2 — Two-dataset reconciliation
 
-**Priority: P1 · In progress · API implemented; browser workflow under review**
+**Priority: P1 · Core workflow implemented; comparison policies in progress**
 
 - [x] Accept source and target CSV files through `POST /api/reconciliations` with explicit file and row limits.
 - [x] Match records by a selected, unique, non-empty key and reject duplicate or blank keys.
 - [x] Classify records as matched, source-only, target-only, or mismatched with field-level differences.
 - [x] Return deterministic key ordering and exact ordinal field comparisons.
-- [x] Add a browser form for two files and a matching key, with summary counts and discrepancy details (proposed in the current pull request).
+- [x] Add a browser form for two files and a matching key, with summary counts and discrepancy details.
 - [x] Add frontend tests for successful submission, API validation errors, and disabled submission until required inputs exist.
 - [x] Export mismatched and missing records to a spreadsheet-safe CSV discrepancy report.
-- [ ] Add configurable field mapping, numeric tolerances, and case/whitespace comparison policies.
+- [x] Add opt-in case-insensitive and leading/trailing whitespace-insensitive field comparisons (proposed in the current pull request).\n- [ ] Add configurable field mapping and numeric tolerances.
 - [ ] Add result filtering, pagination, and large-report handling.
 - [ ] Add API boundary tests for empty/header-only files, malformed quoting, file-size and row-count limits.
 
@@ -62,7 +62,7 @@ The default branch contains a React + TypeScript workspace with browser-based CS
 
 - [ ] Persist projects, dataset metadata, mappings, rules, and run summaries.
 - [ ] Preserve run history and timestamps.
-- [ ] Export discrepancy and profiling results to CSV.
+- [x] Export reconciliation discrepancy results to a spreadsheet-safe CSV report.\n- [ ] Export profiling results to CSV.
 - [ ] Document retention, privacy, and deletion behavior.
 
 ## Infrastructure track — Local containers, Kubernetes, and Terraform
