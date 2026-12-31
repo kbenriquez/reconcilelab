@@ -39,6 +39,8 @@ describe("ReconciliationWorkbench", () => {
     expect(body.get("sourceFile")).toBeInstanceOf(File);
     expect(body.get("targetFile")).toBeInstanceOf(File);
     expect(body.get("keyColumn")).toBe("customer_id");
+    expect(body.get("ignoreCase")).toBe("false");
+    expect(body.get("trimWhitespace")).toBe("false");
   });
 
   it("shows API validation errors without rendering stale results", async () => {
