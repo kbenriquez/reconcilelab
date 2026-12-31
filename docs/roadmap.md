@@ -43,7 +43,8 @@ The default branch contains a React + TypeScript workspace with browser-based CS
 - [x] Add a browser form for two files and a matching key, with summary counts and discrepancy details.
 - [x] Add frontend tests for successful submission, API validation errors, and disabled submission until required inputs exist.
 - [x] Export mismatched and missing records to a spreadsheet-safe CSV discrepancy report.
-- [x] Add opt-in case-insensitive and leading/trailing whitespace-insensitive field comparisons (proposed in the current pull request).\n- [ ] Add configurable field mapping and numeric tolerances.
+- [ ] Add opt-in case-insensitive and leading/trailing whitespace-insensitive field comparisons (proposed in PR #14).
+- [ ] Add configurable field mapping and numeric tolerances.
 - [ ] Add result filtering, pagination, and large-report handling.
 - [ ] Add API boundary tests for empty/header-only files, malformed quoting, file-size and row-count limits.
 
@@ -62,7 +63,8 @@ The default branch contains a React + TypeScript workspace with browser-based CS
 
 - [ ] Persist projects, dataset metadata, mappings, rules, and run summaries.
 - [ ] Preserve run history and timestamps.
-- [x] Export reconciliation discrepancy results to a spreadsheet-safe CSV report.\n- [ ] Export profiling results to CSV.
+- [x] Export reconciliation discrepancy results to a spreadsheet-safe CSV report.
+- [ ] Export profiling results to CSV.
 - [ ] Document retention, privacy, and deletion behavior.
 
 ## Infrastructure track — Local containers, Kubernetes, and Terraform
