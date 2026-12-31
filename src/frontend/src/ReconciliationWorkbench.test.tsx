@@ -94,4 +94,29 @@ describe("ReconciliationWorkbench", () => {
     expect(revokeUrl).toHaveBeenCalledWith("blob:reconciliation");
   });
 
+
+  it("submits enabled comparison policies", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        keyColumn: "customer_id", sourceRowCount: 1, targetRowCount: 1,
+        matchedKeys: ["1"], mismatchedRecords: [], sourceOnlyKeys: [], targetOnlyKeys: [],
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<ReconciliationWorkbench />);
+    fireEvent.change(screen.getByLabelText(/source dataset/i), {
+      target: { files: [new File(["customer_id,status\\n1,Active"], "source.csv", { type: "text/csv" })] },
+    });
+    fireEvent.change(screen.getByLabelText(/target dataset/i), {
+      target: { files: [new File(["customer_id,status\\n1,active"], "target.csv", { type: "text/csv" })] },
+    });
+    fireEvent.click(screen.getByLabelText(/ignore capitalization/i));
+    fireEvent.click(screen.getByLabelText(/ignore leading and trailing whitespace/i));
+    fireEvent.click(screen.getByRole("button", { name: /run reconciliation/i }));
+    await screen.findByText(/all records matched/i);
+    const body = fetchMock.mock.calls[0][1].body as FormData;
+    expect(body.get("ignoreCase")).toBe("true");
+    expect(body.get("trimWhitespace")).toBe("true");
+  });
 });
