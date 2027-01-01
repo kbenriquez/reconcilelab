@@ -117,6 +117,36 @@ assert result["mismatchedRecords"] == [], result
 print("Configurable case and whitespace comparison smoke test passed.")
 PY
 
+cat >"$csv_file" <<'CSV'
+order_id,amount
+3001,100.00
+3002,100.00
+CSV
+cat >"$target_file" <<'CSV'
+order_id,amount
+3001,100.03
+3002,100.08
+CSV
+status="$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' -F "sourceFile=@$csv_file;type=text/csv" -F "targetFile=@$target_file;type=text/csv" -F "keyColumn=order_id" -F "numericTolerance=0.05" "$base_url/api/reconciliations")"
+if [[ "$status" != "200" ]]; then echo "Numeric-tolerance reconciliation returned HTTP $status:" >&2; cat "$response_file" >&2; exit 1; fi
+python3 - "$response_file" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as response_file:
+    result = json.load(response_file)
+
+assert result["matchedKeys"] == ["3001"], result
+assert result["mismatchedRecords"] == [{
+    "key": "3002",
+    "differences": [{"column": "amount", "sourceValue": "100.00", "targetValue": "100.08"}],
+}], result
+print("Numeric-tolerance reconciliation smoke test passed.")
+PY
+
+status="$(curl --silent --output "$response_file" --write-out '%{http_code}' -F "sourceFile=@$csv_file;type=text/csv" -F "targetFile=@$target_file;type=text/csv" -F "keyColumn=order_id" -F "numericTolerance=-0.01" "$base_url/api/reconciliations")"
+if [[ "$status" != "400" ]]; then echo "Negative numeric tolerance should return HTTP 400, got $status." >&2; cat "$response_file" >&2; exit 1; fi
+
 printf 'order_id,amount\n1,10\n1,20\n' >"$csv_file"
 status="$(curl --silent --output "$response_file" --write-out '%{http_code}' -F "sourceFile=@$csv_file;type=text/csv" -F "targetFile=@$target_file;type=text/csv" -F "keyColumn=order_id" "$base_url/api/reconciliations")"
 if [[ "$status" != "400" ]]; then
