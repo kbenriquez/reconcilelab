@@ -41,6 +41,7 @@ describe("ReconciliationWorkbench", () => {
     expect(body.get("keyColumn")).toBe("customer_id");
     expect(body.get("ignoreCase")).toBe("false");
     expect(body.get("trimWhitespace")).toBe("false");
+    expect(body.get("numericTolerance")).toBeNull();
   });
 
   it("shows API validation errors without rendering stale results", async () => {
@@ -113,10 +114,12 @@ describe("ReconciliationWorkbench", () => {
     });
     fireEvent.click(screen.getByLabelText(/ignore capitalization/i));
     fireEvent.click(screen.getByLabelText(/ignore leading and trailing whitespace/i));
+    fireEvent.change(screen.getByLabelText(/numeric tolerance/i), { target: { value: "0.05" } });
     fireEvent.click(screen.getByRole("button", { name: /run reconciliation/i }));
     await screen.findByText(/all records matched/i);
     const body = fetchMock.mock.calls[0][1].body as FormData;
     expect(body.get("ignoreCase")).toBe("true");
     expect(body.get("trimWhitespace")).toBe("true");
+    expect(body.get("numericTolerance")).toBe("0.05");
   });
 });

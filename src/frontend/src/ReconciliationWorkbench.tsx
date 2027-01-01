@@ -9,6 +9,7 @@ export default function ReconciliationWorkbench() {
   const [keyColumn, setKeyColumn] = useState("customer_id");
   const [ignoreCase, setIgnoreCase] = useState(false);
   const [trimWhitespace, setTrimWhitespace] = useState(false);
+  const [numericTolerance, setNumericTolerance] = useState("");
   const [result, setResult] = useState<ReconciliationResult | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -29,6 +30,7 @@ export default function ReconciliationWorkbench() {
     formData.append("keyColumn", keyColumn.trim());
     formData.append("ignoreCase", String(ignoreCase));
     formData.append("trimWhitespace", String(trimWhitespace));
+    if (numericTolerance.trim()) formData.append("numericTolerance", numericTolerance.trim());
 
     try {
       const response = await fetch("/api/reconciliations", { method: "POST", body: formData });
@@ -101,7 +103,14 @@ export default function ReconciliationWorkbench() {
               onChange={(event) => { setTrimWhitespace(event.target.checked); setResult(null); }} />
             Ignore leading and trailing whitespace in values
           </label>
-          <p>These options affect compared field values, not record keys or column headers.</p>
+          <label htmlFor="numeric-tolerance">
+            Numeric tolerance
+            <input id="numeric-tolerance" type="number" min="0" step="any"
+              value={numericTolerance}
+              onChange={(event) => { setNumericTolerance(event.target.value); setResult(null); setError(""); }}
+              placeholder="e.g. 0.05" />
+          </label>
+          <p>Text options affect non-key values only. Numeric tolerance compares decimal values using invariant culture; leave blank for exact comparison.</p>
         </fieldset>
         <p className="reconciliation-hint">Both files must have matching headers and unique, non-empty key values. Each file is limited to 5 MB and 10,000 rows.</p>
         {error && <p className="upload-error" role="alert">{error}</p>}
