@@ -8,8 +8,14 @@ public sealed class CsvReconciler
     public const long MaxFileBytes = 5 * 1024 * 1024;
     public const int MaxRows = 10_000;
 
-    public ReconciliationResult Reconcile(Stream source, Stream target, string keyColumn, CancellationToken cancellationToken = default)
+    public ReconciliationResult Reconcile(
+        Stream source,
+        Stream target,
+        string keyColumn,
+        ReconciliationOptions? options = null,
+        CancellationToken cancellationToken = default)
     {
+        options ??= new ReconciliationOptions();
         if (string.IsNullOrWhiteSpace(keyColumn))
             throw new CsvReconciliationException("Select a key column.");
 
@@ -37,7 +43,7 @@ public sealed class CsvReconciler
         {
             cancellationToken.ThrowIfCancellationRequested();
             var differences = comparedColumns
-                .Where(column => !string.Equals(sourceByKey[recordKey][column], targetByKey[recordKey][column], StringComparison.Ordinal))
+                .Where(column => !ValuesMatch(sourceByKey[recordKey][column], targetByKey[recordKey][column], options))
                 .Select(column => new FieldDifference(column, sourceByKey[recordKey][column], targetByKey[recordKey][column]))
                 .ToArray();
 
@@ -53,6 +59,14 @@ public sealed class CsvReconciler
             mismatched,
             sourceKeys.Except(targetKeys, StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray(),
             targetKeys.Except(sourceKeys, StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray());
+    }
+
+    private static bool ValuesMatch(string sourceValue, string targetValue, ReconciliationOptions options)
+    {
+        var left = options.TrimWhitespace ? sourceValue.Trim() : sourceValue;
+        var right = options.TrimWhitespace ? targetValue.Trim() : targetValue;
+        var comparison = options.IgnoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        return string.Equals(left, right, comparison);
     }
 
     private static Dataset ReadDataset(Stream stream, string label, CancellationToken cancellationToken)
@@ -112,6 +126,8 @@ public sealed class CsvReconciler
 
     private sealed record Dataset(string[] Headers, List<string[]> Rows);
 }
+
+public sealed record ReconciliationOptions(bool IgnoreCase = false, bool TrimWhitespace = false);
 
 public sealed record ReconciliationResult(
     string KeyColumn,

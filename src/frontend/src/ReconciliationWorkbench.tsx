@@ -7,6 +7,8 @@ export default function ReconciliationWorkbench() {
   const [sourceFile, setSourceFile] = useState<File | null>(null);
   const [targetFile, setTargetFile] = useState<File | null>(null);
   const [keyColumn, setKeyColumn] = useState("customer_id");
+  const [ignoreCase, setIgnoreCase] = useState(false);
+  const [trimWhitespace, setTrimWhitespace] = useState(false);
   const [result, setResult] = useState<ReconciliationResult | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -25,6 +27,8 @@ export default function ReconciliationWorkbench() {
     formData.append("sourceFile", sourceFile);
     formData.append("targetFile", targetFile);
     formData.append("keyColumn", keyColumn.trim());
+    formData.append("ignoreCase", String(ignoreCase));
+    formData.append("trimWhitespace", String(trimWhitespace));
 
     try {
       const response = await fetch("/api/reconciliations", { method: "POST", body: formData });
@@ -85,6 +89,20 @@ export default function ReconciliationWorkbench() {
             {loading ? "Comparing datasets…" : "Run reconciliation"}
           </button>
         </div>
+        <fieldset className="reconciliation-options">
+          <legend>Comparison options</legend>
+          <label>
+            <input type="checkbox" checked={ignoreCase}
+              onChange={(event) => { setIgnoreCase(event.target.checked); setResult(null); }} />
+            Ignore capitalization in values
+          </label>
+          <label>
+            <input type="checkbox" checked={trimWhitespace}
+              onChange={(event) => { setTrimWhitespace(event.target.checked); setResult(null); }} />
+            Ignore leading and trailing whitespace in values
+          </label>
+          <p>These options affect compared field values, not record keys or column headers.</p>
+        </fieldset>
         <p className="reconciliation-hint">Both files must have matching headers and unique, non-empty key values. Each file is limited to 5 MB and 10,000 rows.</p>
         {error && <p className="upload-error" role="alert">{error}</p>}
       </form>

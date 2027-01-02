@@ -74,3 +74,13 @@
 - Added unit tests for CSV shape, quote escaping, formula safety, and clean results, plus a component test for the download action.
 - Updated the roadmap, architecture flow, and README to reflect the current merged reconciliation UI and export capability.
 - Changes are proposed in a feature branch; CI results are pending until GitHub Actions completes.
+
+
+## 2026-12-31 — Add configurable text comparison policies (proposed)
+
+- Inspected the current default branch, roadmap, all open issues and pull requests, branches, and the latest main-branch CI runs before selecting the next product improvement.
+- Added opt-in case-insensitive and leading/trailing whitespace-insensitive comparison for non-key field values. Exact ordinal comparison remains the default.
+- Exposed both options in the reconciliation workbench and sent them as multipart form fields to the API.
+- Extended the API smoke test and frontend component tests to cover default-off and enabled policy behavior.
+- Updated the roadmap, architecture, and README to distinguish implemented capabilities from the proposed policy changes.
+- Opened a focused pull request; merge and CI outcomes remain subject to GitHub review and checks.
