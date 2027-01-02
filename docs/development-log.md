@@ -84,3 +84,13 @@
 - Extended the API smoke test and frontend component tests to cover default-off and enabled policy behavior.
 - Updated the roadmap, architecture, and README to distinguish implemented capabilities from the proposed policy changes.
 - Opened a focused pull request; merge and CI outcomes remain subject to GitHub review and checks.
+
+
+## 2027-01-01 — Add configurable numeric reconciliation tolerance (proposed)
+
+- Inspected the repository metadata, roadmap, open issues and pull requests, branches, and latest GitHub Actions runs before selecting the next product improvement.
+- Added an optional non-negative decimal tolerance for comparing numeric field values; values are parsed with invariant culture and compared using their absolute difference.
+- Preserved existing text comparison policies and exact string comparison when no tolerance is supplied or either value is not a valid decimal.
+- Exposed the tolerance as an optional browser input and multipart API field.
+- Extended the API smoke test and frontend test to cover tolerance behavior, omitted defaults, and negative-value rejection.
+- Changes are proposed in a stacked pull request targeting PR #14; they are not part of main until both pull requests are reviewed and merged.

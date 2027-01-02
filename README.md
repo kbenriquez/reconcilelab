@@ -4,7 +4,7 @@
 
 ReconcileLab is a data quality and reconciliation platform intended to help teams profile datasets, define validation rules, compare records across systems, investigate discrepancies, and communicate results.
 
-> **Current status (December 31, 2026):** the default branch contains a React + TypeScript workspace with browser-based CSV profiling and two-dataset reconciliation, an ASP.NET Core .NET 10 API, Docker Compose, local Kubernetes manifests, and GitHub Actions checks for backend, frontend, documentation, and container builds. The repository also includes optional local-only Terraform configuration for Docker infrastructure; it does not provision cloud resources. Reconciliation results can be exported as a CSV discrepancy report. Opt-in case-insensitive and whitespace-insensitive comparisons are proposed in the current pull request. Persistence and saved history are not implemented.
+> **Current status (December 31, 2026):** the default branch contains a React + TypeScript workspace with browser-based CSV profiling and two-dataset reconciliation, an ASP.NET Core .NET 10 API, Docker Compose, local Kubernetes manifests, and GitHub Actions checks for backend, frontend, documentation, and container builds. The repository also includes optional local-only Terraform configuration for Docker infrastructure; it does not provision cloud resources. Reconciliation results can be exported as a CSV discrepancy report. Opt-in case-insensitive and whitespace-insensitive comparisons are proposed in PR #14; numeric tolerance is proposed in its follow-up PR. Persistence and saved history are not implemented.
 
 ## Product goals
 

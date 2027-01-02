@@ -22,7 +22,7 @@ ReconcileLab has a React + TypeScript browser client and an ASP.NET Core REST AP
 
 1. A user selects source and target CSV files and enters the shared record key column in the reconciliation workbench.
 2. The browser sends both files and the key as multipart form data to `POST /api/reconciliations`.
-3. `CsvReconciler` validates headers and unique, non-empty keys, indexes both datasets, and returns matched, mismatched, source-only, and target-only records with field-level differences. Optional form flags allow case-insensitive and leading/trailing whitespace-insensitive comparisons of non-key values; defaults preserve exact ordinal comparison.
+3. `CsvReconciler` validates headers and unique, non-empty keys, indexes both datasets, and returns matched, mismatched, source-only, and target-only records with field-level differences. Optional form flags allow case-insensitive and leading/trailing whitespace-insensitive comparisons of non-key values. A numeric tolerance can also treat two invariant-culture decimal values as equal when their absolute difference is within the configured non-negative threshold. Unset options preserve exact ordinal comparison.
 4. React renders the returned counts and discrepancy details.
 5. When discrepancies exist, the user can export a CSV report containing each differing field and each missing record. Exported values are quoted and formula-like cell values are prefixed to reduce spreadsheet formula-injection risk.
 

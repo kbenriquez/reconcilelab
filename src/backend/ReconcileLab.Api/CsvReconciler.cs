@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using Microsoft.VisualBasic.FileIO;
 
@@ -16,6 +17,8 @@ public sealed class CsvReconciler
         CancellationToken cancellationToken = default)
     {
         options ??= new ReconciliationOptions();
+        if (options.NumericTolerance is < 0)
+            throw new CsvReconciliationException("Numeric tolerance must be zero or greater.");
         if (string.IsNullOrWhiteSpace(keyColumn))
             throw new CsvReconciliationException("Select a key column.");
 
@@ -65,6 +68,14 @@ public sealed class CsvReconciler
     {
         var left = options.TrimWhitespace ? sourceValue.Trim() : sourceValue;
         var right = options.TrimWhitespace ? targetValue.Trim() : targetValue;
+        if (options.NumericTolerance is decimal tolerance
+            && decimal.TryParse(left, NumberStyles.Number, CultureInfo.InvariantCulture, out var leftNumber)
+            && decimal.TryParse(right, NumberStyles.Number, CultureInfo.InvariantCulture, out var rightNumber))
+        {
+            try { return Math.Abs(leftNumber - rightNumber) <= tolerance; }
+            catch (OverflowException) { return false; }
+        }
+
         var comparison = options.IgnoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
         return string.Equals(left, right, comparison);
     }
@@ -127,7 +138,10 @@ public sealed class CsvReconciler
     private sealed record Dataset(string[] Headers, List<string[]> Rows);
 }
 
-public sealed record ReconciliationOptions(bool IgnoreCase = false, bool TrimWhitespace = false);
+public sealed record ReconciliationOptions(
+    bool IgnoreCase = false,
+    bool TrimWhitespace = false,
+    decimal? NumericTolerance = null);
 
 public sealed record ReconciliationResult(
     string KeyColumn,

@@ -43,6 +43,7 @@ app.MapPost("/api/reconciliations", (
     [FromForm] string? keyColumn,
     [FromForm] bool? ignoreCase,
     [FromForm] bool? trimWhitespace,
+    [FromForm] decimal? numericTolerance,
     CsvReconciler reconciler,
     CancellationToken cancellationToken) =>
 {
@@ -56,7 +57,7 @@ app.MapPost("/api/reconciliations", (
     {
         using var source = sourceFile.OpenReadStream();
         using var target = targetFile.OpenReadStream();
-        var options = new ReconciliationOptions(ignoreCase ?? false, trimWhitespace ?? false);
+        var options = new ReconciliationOptions(ignoreCase ?? false, trimWhitespace ?? false, numericTolerance);
         return Results.Ok(reconciler.Reconcile(source, target, keyColumn ?? "", options, cancellationToken));
     }
     catch (CsvReconciliationException exception)
